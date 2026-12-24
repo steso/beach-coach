@@ -224,3 +224,61 @@ test('every text passed to t() has a German translation',()=>{
  assert.ok(texts.length>40);
  assert.deepEqual(texts.filter(x=>!a.run(`Object.hasOwn(DE,${JSON.stringify(x)})`)),[]);
 });
+
+// Made-up people in the layout of a sign-up sheet. Never put real names or a real link here.
+const SHEET_ID='EXAMPLE_sheet_id_0123456789',SHEET_LINK=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit?gid=7#gid=7`;
+const SHEET_CSV=['Beach sign-up 26/27,,,,,','"Wednesday, 19:30-21:00 ",,,,,',',Mi,Mi,Mi,,30',',01.02.2020,30.12.2098,06.01.2099,,','Coach,,,,,',
+ 'Coach One,no,yes,offen,,','Player A,yes,offen,offen,,','Total Spieler,3,2,1,,','Spieler,,,,,','Player A,yes,yes,offen,,"33,33%"','"B, ""Bo""",no,ausgesetzt,yes,,','<i>C</i> ,yes,Ja,no,,','Player D,yes,,no,,',',"60,00%","80,00%","40,00%",,'].join('\r\n');
+const names=(a,code)=>JSON.parse(a.run(`JSON.stringify(${code})`));
+function linked(extra={}){
+ const roster=app().run(`JSON.stringify({...parseRoster(${JSON.stringify(SHEET_CSV)}),at:Date.now()})`);
+ return app({'bvt.sheet':JSON.stringify({id:SHEET_ID,gid:'7'}),'bvt.roster':roster,...extra});
+}
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+function serve(a,reply){a.requests=[];a.run('globalThis').fetch=async(url,options)=>{a.requests.push({url,options});return reply();};}
+const csvReply=(text=SHEET_CSV,type='text/csv; charset=utf-8',ok=true)=>()=>({ok,headers:{get:()=>type},text:async()=>text});
+async function submit(a,link){a.nodes.get('roster');a.run("document.getElementById('sheetLink')").value=link;a.run("rosterForm=true;document.getElementById('roster').onsubmit({preventDefault(){}})");await flush();await flush();}
+
+test('the sheet shows who comes on the next date, with coaches, totals and absences told apart',()=>{
+ const a=linked(),day=names(a,'rosterDay()');
+ assert.equal(day.date,'2098-12-30');assert.deepEqual(day.yes,['Player A','<i>C</i>']);
+ assert.deepEqual(day.no,['B, "Bo"']);assert.deepEqual(day.open,['Player D']);assert.deepEqual(day.coaches,['Coach One']);
+ assert.deepEqual(day.upcoming.map(d=>d.date),['2098-12-30','2099-01-06']); // past dates are not offered
+ assert.ok(!a.nodes.get('roster').innerHTML.includes('<i>'));assert.match(a.nodes.get('roster').innerHTML,/&lt;i&gt;C/);
+ a.run("document.getElementById('roster').onchange({target:{id:'rosterDate',value:'2099-01-06'}})");
+ assert.deepEqual(names(a,'rosterDay().yes'),['B, "Bo"']);
+ a.run("switchTab('run')");assert.match(a.nodes.get('runSquad').innerHTML,/B, &quot;Bo&quot;/);
+});
+test('today is still upcoming and an old sheet asks for a new link',()=>{
+ const a=linked();a.run('roster.dates=[todayISO()];roster.people.forEach(p=>p.answers.length=1)');
+ assert.equal(a.run('rosterDay().date===todayISO()'),true);
+ a.run("roster.dates=['2020-02-01'];paintRoster()");assert.equal(a.run('rosterDay()'),null);assert.match(a.nodes.get('roster').innerHTML,/No upcoming date/);
+});
+test('sheet dates and links are read strictly',()=>{
+ const a=app();
+ for(const [text,date] of [['30.12.2026','2026-12-30'],['Mi 6.1.27','2027-01-06'],['2026-12-30','2026-12-30'],['Winter 26/27',null],['31.13.2026',null],['80,00%',null]])assert.equal(a.run(`readDate(${JSON.stringify(text)})`),date);
+ assert.deepEqual(names(a,`parseSheetLink(${JSON.stringify(SHEET_LINK)})`),{id:SHEET_ID,gid:'7'});
+ assert.deepEqual(names(a,`parseSheetLink('https://docs.google.com/spreadsheets/u/1/d/${SHEET_ID}/edit')`),{id:SHEET_ID,gid:null});
+ for(const bad of ['','abc',`https://example.com/spreadsheets/d/${SHEET_ID}/edit`,`https://docs.google.com/document/d/${SHEET_ID}/edit`,`javascript:alert(1)`])assert.equal(a.run(`parseSheetLink(${JSON.stringify(bad)})`),null);
+});
+test('linking only reads the sheet, anonymously, and keeps link and names out of backups and sessions',async()=>{
+ const a=app();assert.equal(a.run('sheet'),null);assert.match(a.nodes.get('roster').innerHTML,/Link player list/);
+ serve(a,csvReply());await submit(a,SHEET_LINK);
+ assert.equal(a.requests.length,1);const {url,options}=a.requests[0];
+ assert.equal(url,`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=7`);
+ assert.equal(options.method,undefined);assert.equal(options.body,undefined);assert.equal(options.credentials,'omit');
+ assert.equal(JSON.parse(a.storage['bvt.sheet']).id,SHEET_ID);assert.match(a.storage['bvt.roster'],/Player A/);
+ a.run("document.getElementById('roster').onclick({target:{closest:()=>({dataset:{act:'use'}})}});buildRun();play()");
+ assert.equal(a.run('plan().players'),2);
+ for(const key of ['bvt.plans','bvt.lib','bvt.run'])assert.ok(!/Player A|EXAMPLE/.test(a.storage[key]||''),key);
+ a.run("document.getElementById('roster').onclick({target:{closest:()=>({dataset:{act:'unlink'}})}})");
+ assert.equal(a.storage['bvt.sheet'],'null');assert.equal(a.storage['bvt.roster'],'null');
+});
+test('a link that cannot be read keeps the previous sheet and names',async()=>{
+ const a=linked(),before=a.storage['bvt.roster'],other=SHEET_LINK.replace('EXAMPLE','ANOTHER');
+ for(const [reply,message] of [[csvReply('','text/html',false),/not found/],[csvReply('a,b\n1,2'),/No dates/],[()=>{throw Error('offline')},/Could not read/]]){
+  serve(a,reply);await submit(a,other);
+  assert.match(a.nodes.get('sheetStatus').innerHTML,message);assert.equal(a.run('sheet.id'),SHEET_ID);assert.equal(a.storage['bvt.roster'],before);
+ }
+ serve(a,csvReply());await submit(a,other);assert.equal(a.run('sheet.id'),SHEET_ID.replace('EXAMPLE','ANOTHER'));
+});
