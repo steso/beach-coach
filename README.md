@@ -2,10 +2,10 @@
 
 A lightweight beach volleyball planner for a coach running one or more courts. No build step, server account, or backend is required.
 
-- **Library:** 108 exercises, text search, phase filters, favourites, and editable instructions. Eight new coaching adaptations include level, progression, and source links.
+- **Library:** 120 exercises, text search, phase filters, favourites, and editable instructions. Eight new coaching adaptations include level, progression, and source links.
 - **Plan:** create, duplicate and reorder sessions; adjust durations and court distribution; print a session with its instructions. Includes 90/120-minute templates, two notes-based sessions, and a 90-minute setting/play session.
 - **Run:** a countdown with automatic block transitions, sound toggle, previous/next controls, and restart. Elapsed time catches up after backgrounding. Supported browsers request a screen wake lock while running. A started timer survives a reload or the phone closing the app (for up to 12 hours).
-- **Diagrams:** 17 labelled SVG presets drawn on a 16 × 8 m court. Servers start outside the end line unless a drill intentionally uses short serving. Ball paths cross the net where appropriate. Drills without a matching diagram show instructions rather than an unrelated picture.
+- **Diagrams:** 94 figures drawn to scale on a 16 × 8 m court, matched to the drill they illustrate. Contacts are numbered in order, alternatives share a number, and each figure carries its own key in English or German. Drills played on one side are zoomed in. Only the stability circuit and the cool-down have no figure.
 
 ## Use locally or on GitHub Pages
 
@@ -31,6 +31,10 @@ node --test tests/app.test.cjs
 ```
 
 The synchronizer refreshes the embedded exercises and extra plans. Content migrations are explicit in `CONTENT_PATCHES`; future content releases need a new versioned migration so existing users receive intentional changes. Tests use Node's built-in runner and a small DOM harness: no dependencies are needed. They check data consistency, imports, migrations, timer catch-up, pause/restart, timer recovery, snapshot isolation, court distribution and German coverage of the interface. They are logic tests, not browser layout or device-audio tests.
+
+### Figures
+
+Figures live in `FIGURES` in `index.html` as one line of text each, in metres from the left sideline and the net. For example, `S 2.6,8.9;R 2.6,-5.4;T 5.2,-1.2;serve S>R;ball R>T` is a serve, a reception and a pass to the target. The comment above `FIGURES` lists every element. Set an exercise's `diagram` to the figure's name. The tests check that players do not overlap, arrows start and end somewhere, and serves start behind the end line and cross the net.
 
 ## Coaching sources
 
@@ -67,5 +71,10 @@ Six new low-intensity warm-up games enter the library and generator: 3 m manchet
 - **iPhone:** printing includes the session details, fields no longer zoom the page, and the header leaves room for the status bar.
 - **German:** all controls, messages and phase names are translated. Names you type are never translated.
 - **Library:** search matches several words in any order. The exercise editor opens as a dialog, so your place in the list is kept, and offers every diagram preset.
+- **Exercises:** 120 drills, each on-court drill with its own figure.
 
 For developers: views translate their own text with `t()`, and a test fails when a German entry is missing. Exercise details are rendered by one function, `exerciseBody`, in all three views.
+
+### Exercise review
+
+Every on-court drill now has a figure that matches its text. Setups that contradicted themselves were corrected (for example the handicap mini-sets, reaction pepper and serve targets), and distances are metric. Twelve drills were added in English and German: ten from personal training notes, an attack-coverage drill, and one adapted from [Smarter Volley](https://smartervolley.substack.com/p/beat-the-puller?s=w). Existing browsers receive the changes once; edited fields and deleted drills stay as they are.
