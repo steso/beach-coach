@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10302E">
-<title>Beach Coach · v1.2.2</title>
+<title>Beach Coach</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,12 +19,13 @@
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-bottom:90px}
+  body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--ink);z-index:50} /* iPhone status bar */
   .wrap{max-width:680px;margin:0 auto;padding:0 14px}
   button{font-family:inherit}
-  input,select,textarea{font-family:inherit;font-size:15px}
+  input,select,textarea{font-family:inherit;font-size:16px} /* below 16px, iOS zooms the page on focus */
 
-  header{background:var(--ink);color:#F3EAD6;padding:14px 0 12px;border-bottom:3px solid var(--marigold)}
+  header{background:var(--ink);color:#F3EAD6;padding:calc(14px + env(safe-area-inset-top)) 0 12px;border-bottom:3px solid var(--marigold)}
   .eyebrow{font-family:var(--disp);letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--marigold);font-weight:600;margin:0}
   h1{font-family:var(--disp);font-weight:700;font-size:27px;line-height:.98;margin:1px 0 0}
   .sub-h{font-size:12.5px;color:#CBBFA6;margin-top:3px}
@@ -43,14 +44,14 @@
   .tab.active{box-shadow:inset 0 3px 0 var(--marigold)}
 
   .settings{display:flex;gap:8px;align-items:center;flex:0 0 auto}
-  .settings select{height:44px;width:62px;border:1px solid #70847D;border-radius:10px;padding:0 7px;background:transparent;color:#F3EAD6;font-size:13px;font-weight:600}
+  .settings select{height:44px;width:68px;border:1px solid #70847D;border-radius:10px;padding:0 7px;background:transparent;color:#F3EAD6;font-weight:600}
   .settings option{background:var(--ink);color:#F3EAD6}
   .refresh{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;background:rgba(243,234,214,.08);color:#F3EAD6;border:1px solid #70847D;border-radius:10px;cursor:pointer}
   .refresh:hover{background:rgba(243,234,214,.16)}
   @media(max-width:360px){.brand-copy h1{font-size:23px}.brand-row{gap:8px}.settings{gap:6px}.sub-h{font-size:11px}}
   .generator{padding:8px;background:var(--surface-2)}
-  .generator-controls{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:6px;align-items:center}
-  .generator select{width:100%;min-width:0;height:44px;padding:0 8px;border:1px solid var(--line-strong);border-radius:9px;background:white;color:var(--ink);font-size:14px}
+  .generator-controls{display:grid;grid-template-columns:minmax(0,1fr) 96px 44px;gap:6px;align-items:center}
+  .generator select{width:100%;min-width:0;height:44px;padding:0 4px;border:1px solid var(--line-strong);border-radius:9px;background:white;color:var(--ink)}
   #generatePlan{display:grid;place-items:center;padding:0;width:44px;height:44px;min-height:44px}
   #genStatus{margin:8px 2px 0}
   #genStatus:empty{display:none}
@@ -77,7 +78,13 @@
   .phase-head{font-family:var(--disp);font-weight:600;letter-spacing:.09em;text-transform:uppercase;font-size:13px;color:var(--teal);margin:18px 0 4px}
 
   .ex{display:flex;gap:11px;padding:12px 13px;align-items:flex-start}
-  .ex .pill{font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--teal);border-radius:7px;padding:3px 7px;flex:0 0 auto;margin-top:2px}
+  .ex h3,.blk .nm{cursor:pointer}
+  .caret{color:var(--ink-soft);font-size:12px}
+  .ex-open{margin-top:11px}
+  .blk-open{padding:12px 13px 13px;border-bottom:1px solid var(--line)}
+  .blk-open:last-child{border-bottom:0}
+  .dia-small{max-width:190px;margin:0 0 8px}
+  .ex .pill{font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--teal);border-radius:6px;padding:2px 7px}
   .ex .pill.warm{background:var(--marigold)} .ex .pill.tech{background:var(--teal)} .ex .pill.comp{background:var(--coral)} .ex .pill.cool{background:var(--ink-soft)}
   .ex .body{flex:1;min-width:0}
   .ex h3{font-family:var(--disp);font-weight:700;font-size:18px;margin:0 0 2px;line-height:1.05}
@@ -98,6 +105,7 @@
   .btn.big{width:100%;font-size:17px;background:var(--marigold)}
   .btn:active{transform:translateY(1px)}
   .btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+  #runSquad .dist{margin-top:14px}
   .row{display:flex;gap:8px;flex-wrap:wrap}
 
   /* filters */
@@ -132,13 +140,16 @@
   .empty{color:var(--ink-soft);text-align:center;padding:22px 10px;border:1px dashed var(--line-strong);border-radius:12px;margin:12px 0}
 
   /* editor form */
+  #editor{width:min(640px,calc(100% - 20px));max-height:calc(100% - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;border:0;border-radius:14px;padding:15px 16px;background:var(--surface);color:var(--ink)}
+  #editor::backdrop{background:rgba(16,48,46,.55)}
+  body:has(#editor[open]){overflow:hidden}
   .form label{display:block;font-family:var(--disp);font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:12px;color:var(--teal);margin:12px 0 3px}
   .form input,.form select,.form textarea{width:100%;border:1px solid var(--line-strong);border-radius:9px;padding:9px 11px;background:var(--surface)}
   .form textarea{min-height:88px;resize:vertical;line-height:1.45}
   .form .hint{font-size:12px;color:var(--ink-soft);margin-top:3px}
 
   /* ---- run / timer ---- */
-  .timer{position:sticky;top:0;z-index:20;background:var(--ink);color:#F3EAD6;box-shadow:0 6px 18px rgba(16,48,46,.22);margin:0 -14px}
+  .timer{position:sticky;top:env(safe-area-inset-top);z-index:20;background:var(--ink);color:#F3EAD6;box-shadow:0 6px 18px rgba(16,48,46,.22);margin:0 -14px}
   .timer-inner{max-width:680px;margin:0 auto;padding:12px 14px}
   .timer-row{display:flex;align-items:center;gap:12px}
   .clock{font-family:var(--disp);font-weight:700;font-size:52px;line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:132px}
@@ -157,7 +168,7 @@
   .tbtn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 
   .detail{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:15px 16px}
-  .detail .setup-line{font-size:14px;background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:9px;padding:9px 12px;margin:0 0 13px}
+  .setup-line{font-size:14px;background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:9px;padding:9px 12px;margin:0 0 13px}
   svg.court{width:100%;max-width:220px;height:auto;display:block;margin:0 auto;border-radius:12px}
   .legend{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;margin-top:7px;font-size:11.5px;color:var(--ink-soft)}
   .legend .k{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:4px}
@@ -168,15 +179,15 @@
   .cue p{margin:0;font-size:14px}
   .upnext{font-size:13px;color:var(--ink-soft);text-align:center;margin:10px 0 4px}
 
-  .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:#F3EAD6;padding:10px 16px;border-radius:99px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+  .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 28px);text-align:center;transform:translateX(-50%);background:var(--ink);color:#F3EAD6;padding:10px 16px;border-radius:20px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
   .toast.show{opacity:1}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
   button:disabled{opacity:.4;cursor:default}
   .mini,.blk .grab button,.blk .x{min-height:36px;min-width:36px}
-  [data-toggle]:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  [role="button"]:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
   @media(max-width:400px){.clock{font-size:44px;min-width:112px}.ctrls{gap:4px}.tbtn{padding:10px 6px}.plan-name{width:60%;min-width:0}.blk{gap:6px;padding:10px 8px}}
   #printDetails{display:none}
-  @media print{#planBlocks{display:none}#printDetails{display:block}#printDetails section{break-inside:avoid}#printDetails h2{font-size:18px}header,.tabs,.timer,.acts,.row,.squad,button,#v-library,#v-run{display:none!important}body{padding:0;background:white}#v-plan{display:block!important}.card{break-inside:avoid}.wrap{max-width:none}}
+  @media print{#planBlocks{display:none}#printDetails{display:block}#printDetails section{break-inside:avoid}#printDetails h2{font-size:18px}body::before,header,.tabs,.timer,.acts,.row,.squad,.generator,.no-print,.toast,button,#v-library,#v-run{display:none!important}body{padding:0;background:white}#v-plan{display:block!important}.card{break-inside:avoid}.wrap{max-width:none}}
 </style>
 </head>
 <body data-view="plan">
@@ -191,7 +202,7 @@
   <div class="wrap brand-row">
     <div class="brand-copy">
       <h1 id="hTitle">Beach Coach</h1>
-      <div class="sub-h"><span id="hSub">Training planner</span> · <a class="version" href="https://github.com/steso/beach-coach/commits/main/" target="_blank" rel="noopener" aria-label="Version 1.2.2">v1.2.2</a></div>
+      <div class="sub-h"><span id="hSub">Training planner</span> · <a class="version" href="https://github.com/steso/beach-coach/commits/main/" target="_blank" rel="noopener" id="version">v1.3.0</a></div>
     </div>
     <div class="settings">
       <select id="language" aria-label="Language"><option value="en">EN</option><option value="de">DE</option></select>
@@ -219,8 +230,8 @@
       <span class="total" id="planTotal">0 min</span>
     </div>
     <div class="squad">
-      <div class="fld"><label for="cfgPlayers">Players</label><input id="cfgPlayers" type="number" min="2" max="40" value="8"></div>
-      <div class="fld"><label for="cfgCourts">Courts</label><input id="cfgCourts" type="number" min="1" max="6" value="1"></div>
+      <div class="fld"><label for="cfgPlayers">Players</label><input id="cfgPlayers" type="number" inputmode="numeric" min="2" max="40" value="8"></div>
+      <div class="fld"><label for="cfgCourts">Courts</label><input id="cfgCourts" type="number" inputmode="numeric" min="1" max="6" value="1"></div>
     </div>
     <div class="dist" id="distLine"></div>
     <div class="row" style="margin:8px 0 2px">
@@ -230,10 +241,10 @@
       <button class="mini warn" id="delPlan">Delete</button>
     </div>
 
-    <div id="planBlocks"></div><button class="mini" onclick="printSession()">Print session</button>
+    <div id="planBlocks"></div><div id="printDetails"></div><button class="mini" id="printBtn">Print session</button>
 
     <button class="btn big" id="startBtn" style="margin-top:14px">▶ Start session</button>
-    <p class="muted" style="text-align:center;margin-top:8px">Add exercises from the <b>Library</b> tab. Reorder with ▲▼, set minutes per block.</p>
+    <p class="muted no-print" style="text-align:center;margin-top:8px">Add exercises from the <b>Library</b> tab. Reorder with ▲▼, set minutes per block.</p>
   </div>
 
   <!-- ===== LIBRARY ===== -->
@@ -251,7 +262,7 @@
     <div id="libList"></div>
 
     <!-- editor -->
-    <div class="card" id="editor" style="display:none;padding:15px 16px">
+    <dialog id="editor" aria-labelledby="edTitle">
       <div class="section-title" id="edTitle" style="margin-top:0">New exercise</div>
       <div class="form">
         <label for="edName">Name</label><input id="edName" placeholder="e.g. Deep-corner serve targets">
@@ -261,14 +272,14 @@
         <label for="edSetup">Court setup (one line)</label><input id="edSetup" placeholder="Court A: 4 teams · Court B: 3 teams">
         <label for="edSteps">Steps (one per line)</label><textarea id="edSteps" placeholder="Server aims a named zone.&#10;Passer calls the ball early.&#10;Swap roles every minute."></textarea>
         <label for="edCue">Coach cue (one line)</label><input id="edCue" placeholder="Every serve has a target — no aimless reps.">
-        <label for="edDiagram">Diagram</label><select id="edDiagram"><option value="court">No diagram</option><option value="partner">partner</option><option value="pepper">pepper</option><option value="triple">triple</option><option value="triangle">triangle</option><option value="receive">receive</option><option value="setting">setting</option><option value="partnerserve">partnerserve</option><option value="shortdeep">shortdeep</option><option value="targets">targets</option><option value="zones">zones</option><option value="corridors">corridors</option><option value="secondball">secondball</option><option value="king">king</option><option value="seam">seam</option><option value="digset">digset</option><option value="cooperative">cooperative</option><option value="shot">shot</option></select>
+        <label for="edDiagram">Diagram</label><select id="edDiagram"></select>
         <div class="hint">Diagrams are presets — pick the closest match.</div>
         <div class="row" style="margin-top:14px">
           <button class="btn solid" id="edSave" style="flex:2">Save exercise</button>
           <button class="btn" id="edCancel" style="flex:1">Cancel</button>
         </div>
       </div>
-    </div>
+    </dialog>
   </div>
 
   <!-- ===== RUN ===== -->
@@ -309,16 +320,22 @@
 
 <script>
 /* ============ storage (graceful: localStorage on a real host, memory in sandbox) ============ */
+const $=id=>document.getElementById(id);
 const mem={};
 const store={
   get(k){ try{if(k in mem)return mem[k];const v=localStorage.getItem(k);return v==null?null:JSON.parse(v);}catch(e){return k in mem?mem[k]:null;} },
-  set(k,v){ mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){toast('Storage unavailable — export a backup before closing.');} }
+  set(k,v){ mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){toast(t('Storage unavailable — export a backup before closing.'));} }
 };
 const uid=()=>Math.random().toString(36).slice(2,9);
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1600);}
+let toastTimer=null;
+function toast(message){
+  const el=document.getElementById('toast');
+  el.textContent=message;el.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),Math.max(1600,message.length*60)); // long messages stay readable
+}
 
-/* Preferences, safe update checks and structured session generation. */
-const APP_VERSION='1.2.2';
+/* Preferences, translations and structured session generation. */
+const APP_VERSION='1.3.0';
 let language=store.get('bvt.language')==='de'?'de':'en';
 const DE={
  'Start gently with controlled contacts; increase movement gradually.':'Locker und mit kontrollierten Kontakten beginnen; Bewegung langsam steigern.',
@@ -330,15 +347,9 @@ const DE={
  'Reduce intensity, mobilize gently and share one learning point.':'Intensität reduzieren, locker mobilisieren und eine Erkenntnis teilen.',
  'Generate new session':'Neues Training erstellen','New session created':'Neues Training erstellt','All levels':'Alle Niveaus',
  'Training planner':'Trainingsplaner','Refresh app':'App aktualisieren',
- 'Language':'Sprache','Check for updates':'Nach Updates suchen','Reload app':'App neu laden',
- 'Beach volleyball · training planner':'Beachvolleyball · Trainingsplanung',
- 'Build a session from your library, then run it hands-free.':'Training zusammenstellen und mit dem Timer durchführen.',
+ 'Language':'Sprache',
  'Session generator':'Zufallstraining','Topic':'Schwerpunkt','Duration':'Dauer','Mixed session':'Gemischtes Training',
  'Reception':'Annahme','Setting':'Zuspiel','Attack':'Angriff','Block':'Block','Transition':'Umschalten','Defense':'Abwehr',
- '✦ Generate new session':'✦ Neues Training erstellen',
- 'Easy warm-up → technique → linked drills → conditioned game → free play → cool-down.':'Leichtes Aufwärmen → Technik → verbundene Übungen → Spielform → freies Spiel → Ausklang.',
- 'Uses the player and court settings below. Creates a new plan; your saved sessions stay available.':'Verwendet die Spieler- und Feldanzahl unten. Erstellt einen neuen Plan; gespeicherte Trainings bleiben erhalten.',
- 'Language changes the interface and stage guidance. Exercise instructions stay in their saved language; use Edit to customize them.':'Sprache ändert Bedienung und Phasenhinweise. Übungstexte bleiben in ihrer gespeicherten Sprache; mit Bearbeiten anpassen.',
  'Plan':'Plan','Library':'Übungen','Run':'Training','Players':'Spieler','Courts':'Felder','＋ New':'＋ Neu','Duplicate':'Duplizieren','Delete':'Löschen',
  'Print session':'Training drucken','▶ Start session':'▶ Training starten','Exercise library':'Übungsbibliothek',
  'Find an exercise':'Übung suchen','Search names, skills, setup…':'Namen, Technik, Aufbau suchen…',
@@ -348,7 +359,7 @@ const DE={
  'Default minutes':'Standarddauer in Minuten','Court setup (one line)':'Aufbau (eine Zeile)','Steps (one per line)':'Ablauf (ein Schritt pro Zeile)',
  'Coach cue (one line)':'Coaching-Hinweis (eine Zeile)','Diagram':'Skizze','No diagram':'Keine Skizze','Save exercise':'Übung speichern','Cancel':'Abbrechen',
  'Diagrams are presets — pick the closest match.':'Skizzen sind Vorlagen – die passendste auswählen.',
- '＋ Add to session':'＋ Zum Training','Edit':'Bearbeiten','Steps':'Ablauf','Cue':'Hinweis','How it runs':'Ablauf',
+ '＋ Add to session':'＋ Zum Training','Edit':'Bearbeiten','Steps':'Ablauf','Cue':'Hinweis',
  'Now running':'Aktuelle Übung','Start':'Start','Pause':'Pause','Resume':'Fortsetzen','Restart':'Neu starten','Next ›':'Weiter ›',
  'No session loaded':'Kein Training geladen','Start a session from Plan':'Training im Plan starten','Last block':'Letzter Block',
  'No favourites yet — tap the ☆ on any exercise.':'Noch keine Favoriten – bei einer Übung auf ☆ tippen.',
@@ -359,53 +370,70 @@ const DE={
  '1 · Easy warm-up game':'1 · Leichtes Aufwärmspiel','2 · Isolated technique':'2 · Einfache Technik',
  '3 · Technique with decisions':'3 · Technik mit Entscheidungen','4 · Linked complex drill':'4 · Komplexe Übungskette',
  '5 · Conditioned game':'5 · Spielform mit Schwerpunkt','6 · Free play':'6 · Freies Spiel','7 · Cool-down':'7 · Ausklang',
- 'Checking for updates…':'Suche nach Updates…','Offline: update check unavailable. Your saved plans are safe.':'Offline: Updateprüfung nicht verfügbar. Gespeicherte Pläne bleiben erhalten.',
- 'A session is running. Reloading resets timer progress. Continue?':'Ein Training läuft. Neuladen setzt den Timer zurück. Fortfahren?',
+ 'Level':'Niveau','Beginner':'Einsteiger','Intermediate':'Fortgeschritten','Source':'Quelle','Favourites':'Favoriten',
+ '{shown} of {total} exercises · favourites: {favs}':'{shown} von {total} Übungen · Favoriten: {favs}',
+ 'No exercise matches your search.':'Keine Übung passt zur Suche.','Untitled':'Ohne Namen',
+ 'Remove this exercise from sessions before deleting it.':'Übung zuerst aus den Trainings entfernen, dann löschen.','Delete this exercise?':'Diese Übung löschen?',
+ 'Nothing to import — check the file':'Nichts zu importieren – Datei prüfen','Import cancelled':'Import abgebrochen',
+ 'OK = MERGE these into your current library.\nCancel = REPLACE your whole library.':'OK = mit der aktuellen Bibliothek ZUSAMMENFÜHREN.\nAbbrechen = ganze Bibliothek ERSETZEN.',
+ 'Replace your library? Existing exercises with the same IDs will be overwritten. Export a backup first if needed.':'Bibliothek ersetzen? Die bisherigen Übungen gehen verloren. Bei Bedarf zuerst ein Backup exportieren.',
+ 'Import would leave sessions with missing exercises. Merge a complete backup instead.':'Nach dem Import würden in Trainings Übungen fehlen. Stattdessen ein vollständiges Backup zusammenführen.',
+ 'Imported: {exercises} exercises, {plans} sessions':'Importiert: {exercises} Übungen, {plans} Trainings',
+ 'Expected library or plans':'Keine Übungen oder Trainings gefunden','Duplicate IDs':'Doppelte IDs','Invalid exercise':'Ungültige Übung','Invalid session':'Ungültiges Training',
+ 'Move up':'Nach oben','Move down':'Nach unten','No blocks yet. Open Library and tap ＋ Add to session.':'Noch keine Übungen. Unter Übungen auf ＋ Zum Training tippen.',
+ 'New session':'Neues Training','{name} copy':'{name} Kopie','{name} added':'{name} hinzugefügt',
+ 'Keep at least one session.':'Mindestens ein Training behalten.','Delete this session?':'Dieses Training löschen?',
+ 'This session has no blocks. Add some in Plan or Library.':'Dieses Training hat keine Übungen. Unter Plan oder Übungen hinzufügen.',
+ 'Up next':'Danach','Block {n} of {total}':'Block {n} von {total}','Add exercises first':'Zuerst Übungen hinzufügen',
+ 'Restart with the selected session? The current timer progress will be reset.':'Mit dem gewählten Training neu starten? Der aktuelle Timer wird zurückgesetzt.',
+ 'Storage unavailable — export a backup before closing.':'Speicher nicht verfügbar – vor dem Schliessen ein Backup exportieren.',
+ 'Add exercises from the':'Über den Tab','tab. Reorder with ▲▼, set minutes per block.':'Übungen hinzufügen. Mit ▲▼ sortieren, Minuten pro Block anpassen.',
+ 'Court':'Feld','players':'Spieler','pairs':'Paare','Add players to see the court split.':'Spieler hinzufügen, um die Feldaufteilung zu sehen.',
+ '1 player left over — make one trio, or rotate that player in each round.':'1 Spieler übrig – ein Dreierteam bilden oder jede Runde wechseln.',
+ 'Use a court with at least 2 pairs for 2v2. With 2 pairs, play a fixed matchup; with 3+, rotate waiting teams.':'Für 2 gegen 2 braucht ein Feld mindestens 2 Paare. Bei 2 Paaren feste Paarung, ab 3 wartende Teams einwechseln.',
  'At least 4 players are needed for these game-based sessions.':'Für diese Trainings mit Spielformen werden mindestens 4 Spieler benötigt.',
  'Some required drills are missing. Restore the original library or choose another topic.':'Benötigte Übungen fehlen. Originalbibliothek wiederherstellen oder anderen Schwerpunkt wählen.'
 };
-function t(text){return language==='de'?(DE[text]||text):text;}
-// Translate only UI text, never user input values or saved exercise content.
-const textOrigins=new WeakMap();
-let uiObserver;
-function translateUI(){
+function t(text,vars){
+ const out=language==='de'&&Object.hasOwn(DE,text)?DE[text]:text;
+ return vars?out.replace(/\{(\w+)\}/g,(_,key)=>vars[key]):out;
+}
+/* Rendered views call t() themselves. The fixed text in the HTML is collected
+   once, before the first render, so saved names and exercises are never touched. */
+const staticText=[];
+function collectStaticText(){
  if(!document.createTreeWalker)return;
- if(uiObserver)uiObserver.disconnect();
- document.documentElement.lang=language;
  const walker=document.createTreeWalker(document.body,4);
  let node;
  while((node=walker.nextNode())){
-  if(node.parentElement.closest('script,style,textarea,.play,.setup-line,.cue p'))continue;
-  const previous=textOrigins.get(node);
-  let original=previous&&node.nodeValue===previous.rendered?previous.original:node.nodeValue;
-  const trimmed=original.trim();
-  if(!DE[trimmed])continue;
-  const rendered=original.replace(trimmed,t(trimmed));
-  node.nodeValue=rendered;textOrigins.set(node,{original,rendered});
+  const target=node,original=node.nodeValue,key=original.trim();
+  if(Object.hasOwn(DE,key))staticText.push(()=>{target.nodeValue=original.replace(key,()=>t(key));});
  }
  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{
   for(const attr of ['placeholder','aria-label','title']){
-   const key='data-en-'+attr;
-   const value=el.getAttribute(key)||el.getAttribute(attr);
-   if(value&&DE[value]){el.setAttribute(key,value);el.setAttribute(attr,t(value));}
+   const key=el.getAttribute(attr);
+   if(key&&Object.hasOwn(DE,key))staticText.push(()=>el.setAttribute(attr,t(key)));
   }
  });
- if(uiObserver)uiObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+function translateUI(){
+ if(document.documentElement)document.documentElement.lang=language;
+ staticText.forEach(update=>update());
 }
 function initPreferences(){
- document.getElementById('language').value=language;
- document.getElementById('language').onchange=e=>{
+ document.title=`Beach Coach · v${APP_VERSION}`;
+ $('version').textContent='v'+APP_VERSION;
+ $('language').value=language;
+ $('language').onchange=e=>{
   language=e.target.value==='de'?'de':'en';store.set('bvt.language',language);
-  renderAll();renderDetail();paint();translateUI();
+  translateUI();renderAll();renderRun();
  };
- document.getElementById('generatePlan').onclick=generateSession;
- document.getElementById('reloadApp').onclick=reloadApp;
- if(typeof MutationObserver!=='undefined')uiObserver=new MutationObserver(translateUI);
- translateUI();
+ $('generatePlan').onclick=generateSession;
+ $('reloadApp').onclick=reloadApp;
 }
 function reloadApp(){
- if(running&&!confirm(t('A session is running. Reloading resets timer progress. Continue?')))return;
  // A changing document URL bypasses stale iOS Home Screen HTML without clearing storage.
+ // A running timer is saved and continues after the reload.
  const url=new URL(window.location.href);url.searchParams.set('reload',Date.now());window.location.replace(url.href);
 }
 const TOPIC_POOLS={
@@ -445,7 +473,7 @@ function createGeneratedPlan(topic,total,players,courts,random=Math.random){
 function generateSession(){
  try{
   const current=plan(),p=createGeneratedPlan(document.getElementById('genTopic').value,+document.getElementById('genMinutes').value,current.players,current.courts);
-  PLANS.push(p);activePlan=p.id;planOpenIdx=null;savePlans();renderPlan();
+  addPlan(p);
   document.getElementById('genStatus').textContent='';toast(t('New session created'));
  }catch(e){document.getElementById('genStatus').textContent=t(e.message);}
 }
@@ -2664,8 +2692,8 @@ let PLANS = store.get('bvt.plans') || SEED_PLAN.map(p=>({...p,blocks:p.blocks.ma
 if(!Array.isArray(LIB)||!LIB.length)LIB=structuredClone(SEED_LIB);
 if(!Array.isArray(PLANS)||!PLANS.length)PLANS=structuredClone(SEED_PLAN);
 let activePlan = store.get('bvt.active') || PLANS[0].id;
+if(!PLANS.some(p=>p.id===activePlan))activePlan=PLANS[0].id;
 let libFilter = 'All', libSearch = '';
-document.getElementById('libSearch').oninput=e=>{libSearch=e.target.value.toLowerCase().trim();renderLib();};
 let editingId = null;
 const saveLib=()=>store.set('bvt.lib',LIB);
 const savePlans=()=>{store.set('bvt.plans',PLANS);store.set('bvt.active',activePlan);};
@@ -2674,7 +2702,8 @@ const plan=()=>PLANS.find(p=>p.id===activePlan)||PLANS[0];
 const PHASE_CLASS={'Warm-up':'warm','Technical':'tech','Competitive':'comp','Cool-down':'cool'};
 
 /* migrate older saved plans that predate players/courts */
-PLANS.forEach(p=>{if(p.players==null)p.players=8;if(p.courts==null)p.courts=1;});
+function withSquadDefaults(plans){plans.forEach(p=>{p.players??=8;p.courts??=1;});return plans;}
+withSquadDefaults(PLANS);
 
 /* ============ squad / court split ============ */
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -2688,16 +2717,16 @@ function distribute(players,courts){
 }
 function distText(players,courts){
   const d=distribute(players,courts);
-  if(d.pairs<1) return 'Add players to see the court split.';
-  const parts=d.per.map((t,i)=>` ${language==='de'?'Feld':'Court'} ${courtLabel(i)}: <b>${t}</b> Team${t!==1?'s':''} (${t*2})`);
-  let s=`<b>${players}</b> ${language==='de'?'Spieler':'players'} → <b>${d.pairs}</b> ${language==='de'?'Paare':'pairs'} · ${parts.join(' · ')}`;
+  if(d.pairs<1) return t('Add players to see the court split.');
+  const parts=d.per.map((n,i)=>`${t('Court')} ${courtLabel(i)}: <b>${n}</b> Team${n!==1?'s':''} (${n*2})`);
+  let s=`<b>${players}</b> ${t('players')} → <b>${d.pairs}</b> ${t('pairs')} · ${parts.join(' · ')}`;
   const hints=[];
-  if(d.odd) hints.push('1 player left over — make one trio, or rotate that player in each round.');
-  if(Math.min(...d.per)<3) hints.push('Use a court with at least 2 pairs for 2v2. With 2 pairs, play a fixed matchup; with 3+, rotate waiting teams.');
+  if(d.odd) hints.push(t('1 player left over — make one trio, or rotate that player in each round.'));
+  if(Math.min(...d.per)<3) hints.push(t('Use a court with at least 2 pairs for 2v2. With 2 pairs, play a fixed matchup; with 3+, rotate waiting teams.'));
   if(hints.length) s+=`<span class="hint">${hints.join('<br>')}</span>`;
   return s;
 }
-function renderRunSquad(){const p=runConfig||plan();document.getElementById('runSquad').innerHTML=`<div class="dist" style="margin-top:14px">${distText(p.players,p.courts)}</div>`;}
+function renderRunSquad(){const p=runConfig||plan();document.getElementById('runSquad').innerHTML=`<div class="dist">${distText(p.players,p.courts)}</div>`;}
 
 /* ============ diagrams ============ */
 // 16 × 8 m court: each half is square. No indoor attack/centre lines.
@@ -2732,84 +2761,112 @@ function diagramFor(e){const diagram=DIAGRAMS[e&&e.diagram];return diagram?`<fig
 
 /* ============ LIBRARY render ============ */
 const PHASES=['All','★','Warm-up','Technical','Competitive','Cool-down'];
-function renderFilters(){
-  const f=document.getElementById('libFilters');
-  f.innerHTML=PHASES.map(p=>`<button class="fchip${p===libFilter?' active':''}" data-f="${p}" aria-pressed="${p===libFilter}">${p}</button>`).join('');
-  f.querySelectorAll('.fchip').forEach(c=>c.onclick=()=>{libFilter=c.dataset.f;renderFilters();renderLib();});
-}
+// Lets German speakers find the English skill tags.
+const SKILL_SEARCH_DE={passing:'Annahme Baggern',setting:'Zuspiel Pritschen',attack:'Angriff',blocking:'Block',transition:'Umschalten',defense:'Abwehr',serve:'Aufschlag'};
 let libOpenId=null;
-function toggleFav(id){const e=exById(id);if(!e)return;e.fav=!e.fav;saveLib();renderLib();}
-function renderLib(){
-  const favCount=LIB.filter(e=>e.fav).length;
-  document.getElementById('libCount').textContent=`${LIB.length} exercises · ${favCount} favourite${favCount!==1?'s':''} · tap a name for details`;
-  const list=document.getElementById('libList');
-  let items=LIB.filter(e=> libFilter==='All' ? true : libFilter==='★' ? e.fav : e.phase===libFilter);
-  items=items.filter(e=>[displayExercise(e).name,displayExercise(e).setup,e.name,e.setup,...e.skills,...e.skills.map(skill=>({passing:'Annahme Baggern',setting:'Zuspiel Pritschen',attack:'Angriff',blocking:'Block',transition:'Umschalten',defense:'Abwehr',serve:'Aufschlag'}[skill]||''))].join(' ').toLowerCase().includes(libSearch));
-  document.getElementById('libCount').textContent=language==='de'?`${items.length} von ${LIB.length} Übungen · ${favCount} Favoriten`:`${items.length} of ${LIB.length} exercises · ${favCount} favourites`;
-  // favourites first, then keep existing order
-  items=items.map((e,i)=>({e,i})).sort((a,b)=>(b.e.fav?1:0)-(a.e.fav?1:0)||a.i-b.i).map(x=>x.e);
-  if(!items.length){list.innerHTML=`<div class="empty">${libFilter==='★'?'No favourites yet — tap the ☆ on any exercise.':'No exercises here yet.'}</div>`;return;}
-  list.innerHTML=items.map(e=>{
-    e=displayExercise(e);
-    const open=libOpenId===e.id;
-    const dia=diagramFor(e);
-    return `
-    <div class="card"><div class="ex">
-      <span class="pill ${PHASE_CLASS[e.phase]}">${e.phase.slice(0,4)}</span>
-      <div class="body">
-        <h3 role="button" tabindex="0" aria-expanded="${open}" data-toggle="${e.id}" style="cursor:pointer">${esc(e.name)} <span style="color:var(--ink-soft);font-size:13px">${open?'▲':'▼'}</span></h3>
-        <div class="tags"><span class="tag">${e.min} min</span>${(e.skills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
-        ${open?`
-        <div style="margin-top:11px">
-          ${e.setup?`<div class="setup-line" style="margin-bottom:11px">${esc(e.setup)}</div>`:''}
-          ${dia?`<div style="max-width:190px;margin:0 0 8px">${dia}</div>`:''}
-          <h4 class="sub" style="margin-top:0">Steps</h4>
-          <ol class="play">${(e.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-          ${extraDetails(e)}${e.cue?`<div class="cue"><span class="ic">Cue</span><p>${esc(e.cue)}</p></div>`:''}
-        </div>`:''}
-        <div class="acts">
-          <button class="mini ${e.fav?'fav on':'fav'}" data-fav="${e.id}" aria-pressed="${!!e.fav}" title="Favourite">${e.fav?'★':'☆'}</button>
-          <button class="mini solid" data-add="${e.id}">＋ Add to session</button>
-          <button class="mini" data-edit="${e.id}">Edit</button>
-          <button class="mini warn" data-del="${e.id}">Delete</button>
-        </div>
-      </div>
-    </div></div>`;
-  }).join('');
-  list.querySelectorAll('[data-toggle]').forEach(h=>h.onclick=()=>{libOpenId=libOpenId===h.dataset.toggle?null:h.dataset.toggle;renderLib();});
-  list.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>toggleFav(b.dataset.fav));
-  list.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addToPlan(b.dataset.add));
-  list.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(b.dataset.edit));
-  list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(PLANS.some(p=>p.blocks.some(x=>x.exId===b.dataset.del))){toast('Remove this exercise from sessions before deleting it.');return;}if(confirm('Delete this exercise?')){LIB=LIB.filter(x=>x.id!==b.dataset.del);saveLib();renderLib();}});
-}
-function extraDetails(e){return `${e.level?`<p class="muted">Level: ${esc(e.level)}</p>`:''}${e.progression?`<p class="muted">${esc(e.progression)}</p>`:''}${e.source&&/^https:\/\//.test(e.source)?`<p class="muted"><a href="${esc(e.source)}" target="_blank" rel="noopener noreferrer">${esc(e.sourceLabel||'Source')}</a></p>`:''}`;}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
-const [edName,edPhase,edSkills,edMin,edSetup,edSteps,edCue,edDiagram]=['edName','edPhase','edSkills','edMin','edSetup','edSteps','edCue','edDiagram'].map(id=>document.getElementById(id));
-/* ============ editor ============ */
-function openEditor(id){
-  editingId=id||null;
-  const e=id?exById(id):{name:'',phase:'Technical',skills:[],min:12,setup:'',steps:[],cue:'',diagram:'court'};
-  document.getElementById('edTitle').textContent=id?'Edit exercise':'New exercise';
-  edName.value=e.name; edPhase.value=e.phase; edSkills.value=(e.skills||[]).join(', ');
-  edMin.value=e.min; edSetup.value=e.setup||''; edSteps.value=(e.steps||[]).join('\n');
-  edCue.value=e.cue||''; edDiagram.value=e.diagram||'court';
-  document.getElementById('editor').style.display='block';
-  document.getElementById('editor').scrollIntoView({behavior:'smooth',block:'start'});
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* Lists are redrawn as a whole, so put keyboard focus back on the matching control. */
+function refocus(host,act,key){host.querySelector(`[data-act="${act}"][data-key="${key}"]`)?.focus({preventScroll:true});}
+/* One click handler per list: act(name, key) runs for the control that was tapped. */
+function onAction(host,act){host.onclick=e=>{const el=e.target.closest('[data-act]');if(el&&!el.disabled)act(el.dataset.act,el.dataset.key);};}
+
+function extraDetails(e){
+  const source=e.source&&/^https:\/\//.test(e.source)
+    ?`<p class="muted"><a href="${esc(e.source)}" target="_blank" rel="noopener noreferrer">${esc(e.sourceLabel||t('Source'))}</a></p>`:'';
+  return `${e.level?`<p class="muted">${t('Level')}: ${esc(t(e.level))}</p>`:''}${e.progression?`<p class="muted">${esc(e.progression)}</p>`:''}${source}`;
 }
-function closeEditor(){document.getElementById('editor').style.display='none';editingId=null;}
-document.getElementById('newEx').onclick=()=>openEditor(null);
-document.getElementById('edCancel').onclick=closeEditor;
-document.getElementById('edSave').onclick=()=>{
-  const obj={...(editingId?exById(editingId):{}),
-    id:editingId||uid(), name:edName.value.trim()||'Untitled', phase:edPhase.value,
-    skills:edSkills.value.split(',').map(s=>s.trim()).filter(Boolean),
-    min:clamp(parseInt(edMin.value)||10,1,60), setup:edSetup.value.trim(),
-    steps:edSteps.value.split('\n').map(s=>s.trim()).filter(Boolean),
-    cue:edCue.value.trim(), diagram:edDiagram.value
+/* Setup, diagram, steps and cue: shared by the Library, Plan and Run views. */
+function exerciseBody(e,{guidance='',large=false}={}){
+  const dia=diagramFor(e);
+  return `${guidance?`<p class="muted">${esc(t(guidance))}</p>`:''}
+    ${e.setup?`<div class="setup-line">${esc(e.setup)}</div>`:''}
+    ${dia?(large?dia+LEGEND:`<div class="dia-small">${dia}</div>`):''}
+    <h4 class="sub">${t('Steps')}</h4>
+    <ol class="play">${(e.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    ${extraDetails(e)}${e.cue?`<div class="cue"><span class="ic">${t('Cue')}</span><p>${esc(e.cue)}</p></div>`:''}`;
+}
+
+function renderFilters(){
+  $('libFilters').innerHTML=PHASES.map(p=>`<button class="fchip${p===libFilter?' active':''}" data-act="filter" data-key="${p}" aria-pressed="${p===libFilter}"${p==='★'?` aria-label="${t('Favourites')}"`:''}>${t(p)}</button>`).join('');
+}
+function matchesSearch(e,words){
+  if(!words.length)return true;
+  const shown=displayExercise(e),skills=e.skills||[];
+  const text=[shown.name,shown.setup,e.name,e.setup,...skills,...skills.map(s=>SKILL_SEARCH_DE[s])].join(' ').toLowerCase();
+  return words.every(w=>text.includes(w));
+}
+function libraryCard(raw){
+  const e=displayExercise(raw),open=libOpenId===e.id;
+  return `<div class="card"><div class="ex"><div class="body">
+      <h3 role="button" tabindex="0" aria-expanded="${open}" data-act="toggle" data-key="${e.id}">${esc(e.name)} <span class="caret">${open?'▲':'▼'}</span></h3>
+      <div class="tags"><span class="pill ${PHASE_CLASS[e.phase]}">${t(e.phase)}</span><span class="tag">${e.min} min</span>${(e.skills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+      ${open?`<div class="ex-open">${exerciseBody(e)}</div>`:''}
+      <div class="acts">
+        <button class="mini fav${e.fav?' on':''}" data-act="fav" data-key="${e.id}" aria-pressed="${!!e.fav}" aria-label="${t('Favourite')}" title="${t('Favourite')}">${e.fav?'★':'☆'}</button>
+        <button class="mini solid" data-act="add" data-key="${e.id}">${t('＋ Add to session')}</button>
+        <button class="mini" data-act="edit" data-key="${e.id}">${t('Edit')}</button>
+        <button class="mini warn" data-act="delete" data-key="${e.id}">${t('Delete')}</button>
+      </div>
+    </div></div></div>`;
+}
+function renderLib(){
+  const words=libSearch.split(/\s+/).filter(Boolean);
+  const items=LIB
+    .filter(e=>libFilter==='All'||(libFilter==='★'?e.fav:e.phase===libFilter))
+    .filter(e=>matchesSearch(e,words))
+    .sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)); // stable: favourites first, otherwise library order
+  $('libCount').textContent=t('{shown} of {total} exercises · favourites: {favs}',{shown:items.length,total:LIB.length,favs:LIB.filter(e=>e.fav).length});
+  const empty=words.length?'No exercise matches your search.':libFilter==='★'?'No favourites yet — tap the ☆ on any exercise.':'No exercises here yet.';
+  $('libList').innerHTML=items.length?items.map(libraryCard).join(''):`<div class="empty">${t(empty)}</div>`;
+}
+function toggleFav(id){const e=exById(id);if(!e)return;e.fav=!e.fav;saveLib();renderLib();}
+function deleteExercise(id){
+  if(PLANS.some(p=>p.blocks.some(b=>b.exId===id))){toast(t('Remove this exercise from sessions before deleting it.'));return;}
+  if(!confirm(t('Delete this exercise?')))return;
+  LIB=LIB.filter(e=>e.id!==id);saveLib();renderLib();
+}
+$('libSearch').oninput=e=>{libSearch=e.target.value.toLowerCase().trim();renderLib();};
+onAction($('libFilters'),(act,key)=>{libFilter=key;renderFilters();renderLib();refocus($('libFilters'),act,key);});
+onAction($('libList'),(act,id)=>{
+  if(act==='add')return addToPlan(id);
+  if(act==='edit')return openEditor(id);
+  if(act==='delete')return deleteExercise(id);
+  if(act==='toggle'){libOpenId=libOpenId===id?null:id;renderLib();}
+  if(act==='fav')toggleFav(id);
+  refocus($('libList'),act,id);
+});
+
+/* ============ editor ============ */
+const [edName,edPhase,edSkills,edMin,edSetup,edSteps,edCue,edDiagram]=['edName','edPhase','edSkills','edMin','edSetup','edSteps','edCue','edDiagram'].map($);
+function renderDiagramOptions(){
+  // Built from DIAGRAMS so that every preset can be chosen and survives an edit.
+  edDiagram.innerHTML=`<option value="court">${t('No diagram')}</option>`+Object.entries(DIAGRAMS).map(([key,svg])=>`<option value="${key}">${svg.match(/<title>(.*?)<\/title>/)[1]}</option>`).join('');
+}
+function openEditor(id){
+  const e=(id&&exById(id))||{name:'',phase:'Technical',skills:[],min:12,setup:'',steps:[],cue:'',diagram:'court'};
+  editingId=id||null;
+  $('edTitle').textContent=t(id?'Edit exercise':'New exercise');
+  renderDiagramOptions();
+  edName.value=e.name;edPhase.value=e.phase;edSkills.value=(e.skills||[]).join(', ');
+  edMin.value=e.min;edSetup.value=e.setup||'';edSteps.value=(e.steps||[]).join('\n');
+  edCue.value=e.cue||'';edDiagram.value=Object.hasOwn(DIAGRAMS,e.diagram||'')?e.diagram:'court';
+  $('editor').showModal();$('editor').scrollTop=0;
+}
+function closeEditor(){$('editor').close();}
+$('editor').onclose=()=>{editingId=null;};
+$('newEx').onclick=()=>openEditor(null);
+$('edCancel').onclick=closeEditor;
+$('edSave').onclick=()=>{
+  const old=editingId?exById(editingId):null;
+  const lines=(value,separator)=>value.split(separator).map(s=>s.trim()).filter(Boolean);
+  const e={...old,
+    id:old?old.id:uid(),name:edName.value.trim()||t('Untitled'),phase:edPhase.value,
+    skills:lines(edSkills.value,','),min:clamp(parseInt(edMin.value)||10,1,60),
+    setup:edSetup.value.trim(),steps:lines(edSteps.value,'\n'),cue:edCue.value.trim(),diagram:edDiagram.value
   };
-  if(editingId){const i=LIB.findIndex(x=>x.id===editingId);obj.fav=LIB[i].fav||false;LIB[i]=obj;} else LIB.push(obj);
-  saveLib(); closeEditor(); renderLib(); toast('Saved');
+  if(old)LIB[LIB.indexOf(old)]=e;else LIB.push(e);
+  saveLib();closeEditor();renderLib();renderPlan();toast(t('Saved'));
 };
 
 function validateBackup(d){
@@ -2823,177 +2880,245 @@ function validateBackup(d){
   return d;
 }
 /* ============ import / export ============ */
-document.getElementById('exportBtn').onclick=()=>{
+$('exportBtn').onclick=()=>{
   const blob=new Blob([JSON.stringify({library:LIB,plans:PLANS},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='beach-trainer.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
-document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=ev=>{
-  const file=ev.target.files[0];if(!file)return;const r=new FileReader();
-  r.onload=()=>{try{const d=validateBackup(JSON.parse(r.result));
-    const incoming=Array.isArray(d.library)?d.library:[];
-    const incomingPlans=Array.isArray(d.plans)?d.plans:[];
-    const merge=incoming.length && LIB.length ? confirm('OK = MERGE these into your current library.\nCancel = REPLACE your whole library.') : false;
-    if(!merge&&incoming.length&&LIB.length&&!confirm('Replace your library? Existing exercises with the same IDs will be overwritten. Export a backup first if needed.')){toast('Import cancelled');ev.target.value='';return;}
-    const futureIds=new Set((merge?LIB.concat(incoming):incoming.length?incoming:LIB).map(e=>e.id));
-    if([...PLANS,...incomingPlans].some(p=>p.blocks.some(b=>!futureIds.has(b.exId))))throw Error('Import would leave sessions with missing exercises. Merge a complete backup instead.');
-    pause();runBlocks=[];completed=false;paint();renderDetail();
-    if(merge){LIB=Array.from(new Map([...LIB,...incoming].map(e=>[e.id,e])).values());}
-    else if(incoming.length){LIB=incoming;}
-    if(incomingPlans.length){
-      const byP=new Map(PLANS.map(p=>[p.id,p]));
-      incomingPlans.forEach(p=>{if(p.players==null)p.players=8;if(p.courts==null)p.courts=1;byP.set(p.id,p);});
-      PLANS=Array.from(byP.values());
-      activePlan=incomingPlans[incomingPlans.length-1].id; // jump to the last plan brought in, so it's visible immediately
-    }
-    saveLib();savePlans();renderAll();
-    const bits=[];
-    if(incoming.length) bits.push((merge?'merged ':'loaded ')+incoming.length+' exercise'+(incoming.length!==1?'s':''));
-    if(incomingPlans.length) bits.push('added '+incomingPlans.length+' session'+(incomingPlans.length!==1?'s':'')+': '+incomingPlans.map(p=>p.name).join(', '));
-    toast(bits.length?bits.join(' · '):'Nothing to import — check the file');
-  }catch(e){toast('Import cancelled: '+e.message);}
-  ev.target.value='';};
+/* Checks everything before changing anything. Returns the message to show. */
+function importBackup(text){
+  const d=validateBackup(JSON.parse(text));
+  const exercises=d.library||[],plans=d.plans||[];
+  if(!exercises.length&&!plans.length)return t('Nothing to import — check the file');
+  const merge=!exercises.length||confirm(t('OK = MERGE these into your current library.\nCancel = REPLACE your whole library.'));
+  if(!merge&&!confirm(t('Replace your library? Existing exercises with the same IDs will be overwritten. Export a backup first if needed.')))return t('Import cancelled');
+  const byId=(...lists)=>[...new Map(lists.flat().map(x=>[x.id,x])).values()]; // later lists win
+  const nextLib=merge?byId(LIB,exercises):exercises;
+  const ids=new Set(nextLib.map(e=>e.id));
+  if([...PLANS,...plans].some(p=>p.blocks.some(b=>!ids.has(b.exId))))throw Error('Import would leave sessions with missing exercises. Merge a complete backup instead.');
+  clearRun();
+  LIB=nextLib;
+  if(plans.length){
+    PLANS=withSquadDefaults(byId(PLANS,plans));
+    selectPlan(plans[plans.length-1].id); // show the last imported session straight away
+  }
+  saveLib();savePlans();renderAll();
+  return t('Imported: {exercises} exercises, {plans} sessions',{exercises:exercises.length,plans:plans.length});
+}
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=ev=>{
+  const file=ev.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{toast(importBackup(r.result));}
+    catch(e){toast(t('Import cancelled')+': '+t(e.message));}
+    ev.target.value='';
+  };
   r.readAsText(file);
 };
 
 /* ============ PLAN render ============ */
-function renderPlanSwitch(){
-  const s=document.getElementById('planSwitch');
-  s.innerHTML=PLANS.map(p=>`<option value="${p.id}"${p.id===activePlan?' selected':''}>${esc(p.name)}</option>`).join('');
-}
 let planOpenIdx=null;
-function printSession(){
-  const p=plan();
-  const old=document.getElementById('printDetails');if(old)old.remove();
-  const el=document.createElement('div');el.id='printDetails';
-  el.innerHTML=p.blocks.map(b=>{const e=displayExercise(exById(b.exId));return e?`<section><h2>${b.stage?esc(t(b.stage))+' · ':''}${esc(e.name)} · ${b.min} min</h2>${b.guidance?`<p>${esc(t(b.guidance))}</p>`:''}<p>${esc(e.setup)}</p><ol>${e.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p><b>Coach cue:</b> ${esc(e.cue)}</p></section>`:'';}).join('');
-  document.getElementById('v-plan').append(el);window.print();el.remove();
+function selectPlan(id){activePlan=id;planOpenIdx=null;}
+function renderPlanSwitch(){
+  $('planSwitch').innerHTML=PLANS.map(p=>`<option value="${p.id}"${p.id===activePlan?' selected':''}>${esc(p.name)}</option>`).join('');
+}
+function renderSquad(){$('distLine').innerHTML=distText(plan().players,plan().courts);}
+function planBlock(b,i,blocks){
+  const e=displayExercise(exById(b.exId));if(!e)return '';
+  const open=planOpenIdx===i;
+  return `<div class="blk">
+      <div class="grab"><button data-act="up" data-key="${i}" aria-label="${t('Move up')}"${i===0?' disabled':''}>▲</button><button data-act="down" data-key="${i}" aria-label="${t('Move down')}"${i===blocks.length-1?' disabled':''}>▼</button></div>
+      <div class="nm" role="button" tabindex="0" aria-expanded="${open}" data-act="toggle" data-key="${i}">${b.stage?`<div class="stage-label">${esc(t(b.stage))}</div>`:''}<b>${esc(e.name)} <span class="caret">${open?'▲':'▼'}</span></b><span>${t(e.phase)} · ${b.min} min</span></div>
+      <input class="min" type="number" inputmode="numeric" min="1" max="60" value="${b.min}" data-min="${i}" aria-label="${t('minutes')}">
+      <button class="x" data-act="remove" data-key="${i}" aria-label="${t('remove')}">✕</button>
+    </div>
+    ${open?`<div class="blk-open">${exerciseBody(e,{guidance:b.guidance})}</div>`:''}`;
 }
 function renderPlan(){
-  renderPlanSwitch();
   const p=plan();
-  document.getElementById('planName').value=p.name;
-  const host=document.getElementById('planBlocks');
-  if(!p.blocks.length){host.innerHTML=`<div class="empty">No blocks yet.<br>Go to <b>Library</b> and tap ＋ Add.</div>`;}
-  else{
-    host.innerHTML=`<div class="card">`+p.blocks.map((b,i)=>{
-      const e=displayExercise(exById(b.exId)); if(!e)return'';
-      const open=planOpenIdx===i;
-      const dia=diagramFor(e);
-      return `<div class="blk">
-        <div class="grab"><button data-up="${i}" ${i===0?'disabled style=opacity:.25':''}>▲</button><button data-down="${i}" ${i===p.blocks.length-1?'disabled style=opacity:.25':''}>▼</button></div>
-        <div class="nm" role="button" tabindex="0" aria-expanded="${open}" data-toggle="${i}" style="cursor:pointer">${b.stage?`<div class="stage-label">${esc(t(b.stage))}</div>`:''}<b>${esc(e.name)} <span style="color:var(--ink-soft);font-size:11px">${open?'▲':'▼'}</span></b><span>${e.phase} · ${b.min} min</span></div>
-        <input class="min" type="number" min="1" max="60" value="${b.min}" data-min="${i}" aria-label="minutes">
-        <button class="x" data-rm="${i}" aria-label="remove">✕</button>
-      </div>
-      ${open?`<div style="padding:0 13px 13px;border-bottom:1px solid var(--line)">
-        ${b.guidance?`<p class="muted">${esc(t(b.guidance))}</p>`:''}${e.setup?`<div class="setup-line" style="margin-bottom:11px">${esc(e.setup)}</div>`:''}
-        ${dia?`<div style="max-width:190px;margin:0 0 8px">${dia}</div>`:''}
-        <h4 class="sub" style="margin-top:0">Steps</h4>
-        <ol class="play">${(e.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-        ${extraDetails(e)}${e.cue?`<div class="cue"><span class="ic">Cue</span><p>${esc(e.cue)}</p></div>`:''}
-      </div>`:''}`;
-    }).join('')+`</div>`;
-    host.querySelectorAll('[data-toggle]').forEach(h=>h.onclick=()=>{const i=+h.dataset.toggle;planOpenIdx=planOpenIdx===i?null:i;renderPlan();});
-    host.querySelectorAll('[data-up]').forEach(x=>x.onclick=()=>{const i=+x.dataset.up;[p.blocks[i-1],p.blocks[i]]=[p.blocks[i],p.blocks[i-1]];planOpenIdx=null;savePlans();renderPlan();});
-    host.querySelectorAll('[data-down]').forEach(x=>x.onclick=()=>{const i=+x.dataset.down;[p.blocks[i+1],p.blocks[i]]=[p.blocks[i],p.blocks[i+1]];planOpenIdx=null;savePlans();renderPlan();});
-    host.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{p.blocks.splice(+x.dataset.rm,1);planOpenIdx=null;savePlans();renderPlan();});
-    host.querySelectorAll('[data-min]').forEach(x=>x.onchange=()=>{p.blocks[+x.dataset.min].min=clamp(parseInt(x.value)||1,1,60);savePlans();renderPlan();});
-  }
-  const total=p.blocks.reduce((s,b)=>s+(+b.min||0),0);
-  document.getElementById('planTotal').textContent=total+' min';
-  document.getElementById('cfgPlayers').value=p.players;
-  document.getElementById('cfgCourts').value=p.courts;
-  document.getElementById('distLine').innerHTML=distText(p.players,p.courts);
+  renderPlanSwitch();
+  $('planName').value=p.name;
+  $('planBlocks').innerHTML=p.blocks.length
+    ?`<div class="card">${p.blocks.map(planBlock).join('')}</div>`
+    :`<div class="empty">${t('No blocks yet. Open Library and tap ＋ Add to session.')}</div>`;
+  $('planTotal').textContent=p.blocks.reduce((s,b)=>s+b.min,0)+' min';
+  $('cfgPlayers').value=p.players;
+  $('cfgCourts').value=p.courts;
+  renderSquad();
 }
-document.getElementById('planName').oninput=e=>{plan().name=e.target.value;savePlans();renderPlanSwitch();};
-document.getElementById('planSwitch').onchange=e=>{activePlan=e.target.value;savePlans();renderPlan();};
-document.getElementById('cfgPlayers').oninput=e=>{plan().players=clamp(parseInt(e.target.value)||2,2,40);savePlans();document.getElementById('distLine').innerHTML=distText(plan().players,plan().courts);};
-document.getElementById('cfgCourts').oninput=e=>{plan().courts=clamp(parseInt(e.target.value)||1,1,6);savePlans();document.getElementById('distLine').innerHTML=distText(plan().players,plan().courts);};
-document.getElementById('newPlan').onclick=()=>{const p={id:uid(),name:'New session',players:8,courts:1,blocks:[]};PLANS.push(p);activePlan=p.id;savePlans();renderPlan();};
-document.getElementById('dupPlan').onclick=()=>{const s=plan();const p={id:uid(),name:s.name+' copy',players:s.players,courts:s.courts,blocks:s.blocks.map(b=>({...b}))};PLANS.push(p);activePlan=p.id;savePlans();renderPlan();toast('Duplicated');};
-document.getElementById('delPlan').onclick=()=>{if(PLANS.length<2){toast('Keep at least one plan');return;}if(confirm('Delete this plan?')){PLANS=PLANS.filter(p=>p.id!==activePlan);activePlan=PLANS[0].id;savePlans();renderPlan();}};
-function addToPlan(exId){const e=exById(exId);plan().blocks.push({exId,min:e.min});savePlans();renderPlan();toast(e.name+' added');}
+onAction($('planBlocks'),(act,key)=>{
+  const i=+key,blocks=plan().blocks;
+  if(act==='toggle'){planOpenIdx=planOpenIdx===i?null:i;renderPlan();refocus($('planBlocks'),act,i);return;}
+  planOpenIdx=null;
+  if(act==='remove')blocks.splice(i,1);
+  const to=act==='up'?i-1:act==='down'?i+1:i;
+  if(to!==i)[blocks[i],blocks[to]]=[blocks[to],blocks[i]];
+  savePlans();renderPlan();refocus($('planBlocks'),act,to);
+});
+$('planBlocks').onchange=e=>{
+  if(e.target.dataset.min==null)return;
+  plan().blocks[+e.target.dataset.min].min=clamp(parseInt(e.target.value)||1,1,60);savePlans();renderPlan();
+};
+$('planName').oninput=e=>{plan().name=e.target.value;savePlans();renderPlanSwitch();};
+$('planSwitch').onchange=e=>{selectPlan(e.target.value);savePlans();renderPlan();};
+for(const [id,key,min,max] of [['cfgPlayers','players',2,40],['cfgCourts','courts',1,6]]){
+  $(id).oninput=e=>{plan()[key]=clamp(parseInt(e.target.value)||min,min,max);savePlans();renderSquad();};
+  $(id).onchange=e=>{e.target.value=plan()[key];}; // show the value actually stored
+}
+function addPlan(p){PLANS.push(p);selectPlan(p.id);savePlans();renderPlan();}
+$('newPlan').onclick=()=>addPlan({id:uid(),name:t('New session'),players:8,courts:1,blocks:[]});
+$('dupPlan').onclick=()=>{const p=structuredClone(plan());p.id=uid();p.name=t('{name} copy',{name:p.name});addPlan(p);toast(t('Duplicated'));};
+$('delPlan').onclick=()=>{
+  if(PLANS.length<2){toast(t('Keep at least one session.'));return;}
+  if(!confirm(t('Delete this session?')))return;
+  PLANS=PLANS.filter(p=>p.id!==activePlan);selectPlan(PLANS[0].id);savePlans();renderPlan();
+};
+function addToPlan(exId){const e=exById(exId);plan().blocks.push({exId,min:e.min});savePlans();renderPlan();toast(t('{name} added',{name:displayExercise(e).name}));}
+
+/* The printout stays in the page (hidden on screen): on iOS, print() returns
+   before the page is captured, so removing it straight away printed nothing. */
+function preparePrint(){
+  $('printDetails').innerHTML=plan().blocks.map(b=>{
+    const e=displayExercise(exById(b.exId));if(!e)return '';
+    return `<section><h2>${b.stage?esc(t(b.stage))+' · ':''}${esc(e.name)} · ${b.min} min</h2>${b.guidance?`<p>${esc(t(b.guidance))}</p>`:''}${e.setup?`<p>${esc(e.setup)}</p>`:''}<ol>${(e.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${e.cue?`<p><b>${t('Cue')}:</b> ${esc(e.cue)}</p>`:''}</section>`;
+  }).join('');
+}
+window.addEventListener('beforeprint',preparePrint);
+$('printBtn').onclick=()=>{preparePrint();window.print();};
 
 /* ============ RUN / timer ============ */
-let runConfig=null,runBlocks=[],idx=0,remaining=0,running=false,tick=null,sound=store.get('bvt.sound')!==false,actx=null,deadline=0,completed=false;
-function buildRun(){runConfig={name:plan().name,players:plan().players,courts:plan().courts};runBlocks=plan().blocks.map(b=>({ex:exById(b.exId)?structuredClone(exById(b.exId)):null,min:b.min,stage:b.stage,guidance:b.guidance})).filter(b=>b.ex);}
-function beep(f,d,w){if(!sound)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime+(w||0);const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='sine';o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.02);}catch(e){}}
-function chime(){beep(660,.16,0);beep(660,.16,.22);beep(990,.28,.44);}
+/* `started` is true from the first Start until Reset. A session that has not
+   started follows the selected plan; a started one is a fixed snapshot. */
+let runConfig=null,runBlocks=[],idx=0,remaining=0,deadline=0,running=false,started=false,completed=false;
+let tick=null,sound=store.get('bvt.sound')!==false,actx=null,wakeLock=null;
+const RUN_MAX_AGE=12*60*60*1000;
+
+function buildRun(){
+  const p=plan();
+  runConfig={name:p.name,players:p.players,courts:p.courts};
+  runBlocks=p.blocks.filter(b=>exById(b.exId)).map(b=>({ex:structuredClone(exById(b.exId)),min:b.min,stage:b.stage,guidance:b.guidance}));
+  idx=0;remaining=runBlocks.length?runBlocks[0].min*60:0;started=completed=false;
+}
+function clearRun(){stopClock();runConfig=null;runBlocks=[];idx=remaining=0;started=completed=false;saveRun();renderRun();}
+/* Saved on every change of state, so a reload or iOS closing the app does not lose the timer. */
+function saveRun(){store.set('bvt.run',started&&!completed?{runConfig,runBlocks,idx,remaining,deadline,running,savedAt:Date.now()}:null);}
+function restoreRun(){
+  const r=store.get('bvt.run');
+  if(!r||!Array.isArray(r.runBlocks)||!r.runBlocks[r.idx]||!(Date.now()-r.savedAt<RUN_MAX_AGE))return;
+  ({runConfig,runBlocks,idx,remaining,deadline}=r);
+  started=true;
+  if(r.running){startClock();step();}
+  if(running)switchTab('run');
+}
+
+function unlockAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();}catch{}}
+function beep(freq,duration,delay=0){
+  if(!sound||!actx)return;
+  try{
+    const at=actx.currentTime+delay,o=actx.createOscillator(),g=actx.createGain();
+    o.frequency.value=freq;o.type='sine';o.connect(g);g.connect(actx.destination);
+    g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.5,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+duration);
+    o.start(at);o.stop(at+duration+.02);
+  }catch{}
+}
+function chime(){beep(660,.16);beep(660,.16,.22);beep(990,.28,.44);}
+async function keepAwake(){
+  const held=()=>wakeLock&&!wakeLock.released;
+  if(!running||document.visibilityState!=='visible'||!navigator.wakeLock||held())return;
+  try{
+    const lock=await navigator.wakeLock.request('screen');
+    if(running&&!held())wakeLock=lock;else lock.release(); // paused while the request was pending
+  }catch{}
+}
+
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function renderDetail(){
-  const host=document.getElementById('runDetail');
-  if(!runBlocks.length){host.innerHTML=`<div class="empty" style="margin-top:20px">This plan has no blocks. Add some in Plan / Library.</div>`;return;}
-  const e=displayExercise(runBlocks[idx].ex);
-  const dia=diagramFor(e);
-  const nx=runBlocks[idx+1]?`${language==='de'?'Danach':'Up next'} · ${esc(displayExercise(runBlocks[idx+1].ex).name)}`:'Last block';
-  host.innerHTML=`<div class="detail">${runBlocks[idx].stage?`<div class="stage-label">${esc(t(runBlocks[idx].stage))}</div>`:''}
-    ${runBlocks[idx].guidance?`<p class="muted">${esc(t(runBlocks[idx].guidance))}</p>`:''}${e.setup?`<div class="setup-line">${esc(e.setup)}</div>`:''}
-    ${dia?dia+LEGEND:''}
-    <h4 class="sub">How it runs</h4>
-    <ol class="play">${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-    ${extraDetails(e)}${e.cue?`<div class="cue"><span class="ic">Cue</span><p>${esc(e.cue)}</p></div>`:''}
-  </div><div class="upnext">${nx}</div>`;
+  if(!runBlocks.length){$('runDetail').innerHTML=`<div class="empty">${t('This session has no blocks. Add some in Plan or Library.')}</div>`;return;}
+  const b=runBlocks[idx],next=runBlocks[idx+1];
+  $('runDetail').innerHTML=`<div class="detail">${b.stage?`<div class="stage-label">${esc(t(b.stage))}</div>`:''}${exerciseBody(displayExercise(b.ex),{guidance:b.guidance,large:true})}</div>
+    <div class="upnext">${next?`${t('Up next')} · ${esc(displayExercise(next.ex).name)}`:t('Last block')}</div>`;
 }
 function paint(){
-  if(!runBlocks.length){document.getElementById('clock').textContent='0:00';document.getElementById('nowBlock').textContent='No session loaded';document.getElementById('nowIdx').textContent='Start a session from Plan';document.getElementById('progress').style.width='0%';return;}
-  document.getElementById('clock').textContent=fmt(remaining);
-  document.getElementById('nowBlock').textContent=displayExercise(runBlocks[idx].ex).name;
-  document.getElementById('nowIdx').textContent=(language==='de'?'Block ':'Block ')+(idx+1)+(language==='de'?' von ':' of ')+runBlocks.length;
-  const total=runBlocks[idx].min*60;
-  document.getElementById('progress').style.width=((total-remaining)/total*100)+'%';
+  const b=runBlocks[idx];
+  $('playBtn').textContent=t(running?'Pause':completed?'Restart':started?'Resume':'Start');
+  $('playBtn').classList.toggle('on',running);
+  $('clock').textContent=fmt(remaining);
+  $('nowBlock').textContent=b?displayExercise(b.ex).name:t('No session loaded');
+  $('nowIdx').textContent=b?t('Block {n} of {total}',{n:idx+1,total:runBlocks.length}):t('Start a session from Plan');
+  $('progress').style.width=b?(1-remaining/(b.min*60))*100+'%':'0%';
 }
-function goTo(i){if(!runBlocks.length)return;idx=Math.max(0,Math.min(runBlocks.length-1,i));remaining=runBlocks[idx].min*60;deadline=Date.now()+remaining*1000;completed=false;renderDetail();paint();}
+function renderRun(){renderRunSquad();renderDetail();paint();}
+
+function goTo(i){
+  if(!runBlocks.length)return;
+  idx=clamp(i,0,runBlocks.length-1);remaining=runBlocks[idx].min*60;deadline=Date.now()+remaining*1000;completed=false;
+  saveRun();renderDetail();paint();
+}
+function finish(){stopClock();remaining=0;completed=true;saveRun();renderDetail();paint();}
 function step(){
   if(!running)return;
-  const before=remaining;
-  remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
-  if(before>10&&remaining<=10&&remaining>0)beep(880,.18,0);
+  const before=remaining,now=Date.now();
   let changed=false;
-  while(deadline<=Date.now()){
-    if(idx>=runBlocks.length-1){pause(false);remaining=0;completed=true;document.getElementById('playBtn').textContent='Restart';toast('Session complete!');chime();paint();return;}
+  while(deadline<=now){ // may pass several blocks after the phone was asleep
+    if(idx>=runBlocks.length-1){finish();chime();toast(t('Session complete!'));return;}
     idx++;deadline+=runBlocks[idx].min*60000;changed=true;
   }
-  remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
-  if(changed){chime();renderDetail();}paint();
+  remaining=Math.ceil((deadline-now)/1000);
+  if(changed){chime();saveRun();renderDetail();}
+  else if(before>10&&remaining<=10)beep(880,.18);
+  if(changed||remaining!==before)paint();
 }
-let wakeLock=null;
-async function keepAwake(){try{if(running&&document.visibilityState==='visible'&&navigator.wakeLock)wakeLock=await navigator.wakeLock.request('screen');}catch{}}
+function startClock(){running=true;clearInterval(tick);tick=setInterval(step,250);keepAwake();}
+function stopClock(){running=false;clearInterval(tick);if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}}
 function play(){
   if(running||!runBlocks.length)return;
-  if(completed){completed=false;goTo(0);}
-  running=true;deadline=Date.now()+remaining*1000;
-  const b=document.getElementById('playBtn');b.textContent='Pause';b.classList.add('on');
-  try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch{}
-  tick=setInterval(step,250);keepAwake();
+  if(completed)goTo(0);
+  started=true;deadline=Date.now()+remaining*1000;
+  unlockAudio();startClock();saveRun();paint();
 }
-function pause(sync=true){
-  if(sync&&running)step();
-  running=false;clearInterval(tick);
-  const b=document.getElementById('playBtn');b.textContent=completed?'Restart':'Resume';b.classList.remove('on');
-  if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}
+function pause(){
+  if(!running)return;
+  step();if(!running)return; // the session ended in the meantime
+  stopClock();saveRun();paint();
 }
 document.addEventListener('visibilitychange',()=>{if(running){step();keepAwake();}});
-document.getElementById('playBtn').onclick=()=>running?pause():play();
-document.getElementById('skipBtn').onclick=()=>{if(idx===runBlocks.length-1){pause();remaining=0;completed=true;document.getElementById('playBtn').textContent='Restart';paint();}else goTo(idx+1);};
-document.getElementById('prevBtn').onclick=()=>goTo(idx-1);
-document.getElementById('resetBtn').onclick=()=>{pause();document.getElementById('playBtn').textContent='Start';goTo(0);};
-document.getElementById('soundBtn').onclick=()=>{sound=!sound;store.set('bvt.sound',sound);const b=document.getElementById('soundBtn');b.textContent=sound?'🔊':'🔈';b.setAttribute('aria-pressed',sound);};
-document.getElementById('startBtn').onclick=()=>{if(running&&!confirm('Restart with the selected session? The current timer progress will be reset.'))return;pause();buildRun();if(!runBlocks.length){toast('Add exercises first');return;}pause();document.getElementById('playBtn').textContent='Start';idx=0;completed=false;remaining=runBlocks[0].min*60;renderRunSquad();renderDetail();paint();switchTab('run');play();};
+// After a reload or an interruption, iOS only allows sound again from a tap.
+document.addEventListener('pointerup',()=>{if(running)unlockAudio();});
+$('playBtn').onclick=()=>running?pause():play();
+$('skipBtn').onclick=()=>{if(runBlocks.length&&idx===runBlocks.length-1)finish();else goTo(idx+1);};
+$('prevBtn').onclick=()=>goTo(idx-1);
+$('resetBtn').onclick=()=>{stopClock();started=false;goTo(0);paint();};
+function paintSound(){$('soundBtn').textContent=sound?'🔊':'🔈';$('soundBtn').setAttribute('aria-pressed',sound);}
+$('soundBtn').onclick=()=>{sound=!sound;store.set('bvt.sound',sound);paintSound();};
+$('startBtn').onclick=()=>{
+  if(!plan().blocks.length){toast(t('Add exercises first'));return;}
+  if(started&&!completed&&!confirm(t('Restart with the selected session? The current timer progress will be reset.')))return;
+  stopClock();buildRun();switchTab('run');play();
+};
 
 /* ============ tabs ============ */
-function switchTab(t){document.body.dataset.view=t;document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('active',x.dataset.tab===t);if(x.dataset.tab===t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});if(t==='run'){if(!runBlocks.length){buildRun();goTo(0);paint();renderDetail();}renderRunSquad();}window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});}
+function switchTab(name){
+  document.body.dataset.view=name;
+  document.querySelectorAll('.tab').forEach(x=>{
+    const active=x.dataset.tab===name;
+    x.classList.toggle('active',active);
+    if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');
+  });
+  if(name==='run'){
+    if(!running&&(!started||completed))buildRun(); // nothing in progress: show the selected session
+    renderRun();
+  }
+  window.scrollTo(0,0);
+}
 document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>switchTab(x.dataset.tab));
-document.addEventListener('keydown',e=>{if(e.target.matches('[data-toggle]') && ['Enter',' '].includes(e.key)){e.preventDefault();e.target.click();}});
+document.addEventListener('keydown',e=>{if(e.target.matches('[role="button"]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click();}});
 
 /* ============ init ============ */
 function renderAll(){renderFilters();renderLib();renderPlan();}
 
-/* Auto-load the canonical library.json (falls back to the embedded seed when
-   it can't be fetched, e.g. when opened directly via file://). A library the
-   user has edited and saved locally always takes precedence. */
+/* One-time content upgrades for libraries saved by older versions. */
 const CONTENT_PATCHES={"wm1": {"diagram": ["warmup", "court"]}, "wm2": {"diagram": ["warmup", "pepper"]}, "tc1": {"diagram": ["serve", "receive"], "setup": ["Serve straight to your partner in lanes - as many lanes per court as fit, so nobody waits.", "Groups of 3: one server behind the baseline, one receiver opposite, one target 1–2 m off the net. Use separate lanes for controlled serves; use the full court for zone serving."]}, "tc2": {"diagram": ["servevs", "secondball"], "steps": [["Receiver passes high off a hard serve.", "Attacker plays the 2nd ball to the open side - hard hit if on, else shot / poke / free.", "Rally must finish within two contacts."], ["Serve to the receiver, who passes high toward their partner.", "The partner attacks the second contact if the ball is playable; otherwise send a controlled free ball.", "Each side has a maximum of two contacts; continue the rally until the ball is dead."]]}, "tc3": {"diagram": ["court", "setting"], "setup": ["Pairs, one feeder near the net.", "Groups of 3 on one side: feeder deep, setter moving from reception base, target near the sideline and 1–2 m off the net."], "steps": [["Feeder simulates a reception near the net.", "Setter runs in and delivers a lateral set to the pin.", "Focus: body square to target, high contact, full extension."], ["Feeder tosses a simulated pass toward the setter near the net.", "Setter moves under the ball and sets along the net toward the target, who catches.", "Rotate feeder → setter → target after 5 balls. Progress to a controlled attack over the net."]]}, "cp1": {"diagram": ["sideout", "zones"], "steps": [["You only score by landing an attack in a marked zone: deep corners + short.", "First-ball side-out into a zone = point; dig-and-hit into a zone in transition = point.", "Everything else is a wash - next team rotates in after each finished attack."], ["You only score by landing an attack in a marked zone: deep corners + short.", "First-ball side-out into a zone = point; dig-and-hit into a zone in transition = point.", "Outside a zone = no point. Rotate the waiting team in after the rally ends; never enter while a ball is live."]]}, "cp2": {"diagram": ["servevs", "corridors"], "steps": [["Serving team scores +2 for an ace.", "Receiving team must attack into the corridor 1 m inside each sideline: +1 in, -1 out.", "First to 8 wins the round, then swap who serves; winner holds court."], ["Serving team scores +2 for an ace.", "Receiving team attacks into either marked 1 m-wide sideline strip: +1 inside the strip, −1 for an attack outside it. Play the rally out before rotating.", "First to 8 wins the round, then swap who serves; winner holds court."]]}, "cp3": {"diagram": ["kotc", "court"]}, "cp4": {"diagram": ["kotc", "king"], "steps": [["King side scores by winning; challenger side wins to move up. Loser out, next in serves.", "Beach rules: no open-hand tips, no sideways hand-set over.", "Rotate a variant every ~8 min: serve-only entry / block = double / cut-or-poke only on king side."], ["King side scores by winning; challenger side wins to move up. Loser out, next in serves.", "No open-hand finger tips. An intentional overhand pass attack must travel perpendicular to the shoulders; an attempted set to a partner is the exception.", "Rotate a variant every ~8 min: serve-only entry / block = double / cut-or-poke only on king side."]]}, "cd1": {"diagram": ["cool", "court"]}, "bab1": {"diagram": ["warmup", "partner"]}, "bab2": {"diagram": ["court", "triple"]}, "bab3": {"diagram": ["court", "triangle"]}, "bab4": {"diagram": ["serve", "receive"], "steps": [["P1 sends 10 balls to P2, who passes to the target; target catches and feeds P1.", "Use 2-3 balls; rotate after 10. Aim under 20 s for 10 good passes at this level.", "Progress: serve instead of throw, move back to full court, then jump serve; work float or topspin."], ["P1 sends 10 balls to P2, who passes to the target; target catches and feeds P1.", "Use 2–3 balls; rotate after 10 controlled receptions. Allow the target time to return each ball safely.", "Progress: serve instead of throw, move back to full court, then jump serve; work float or topspin."]]}, "bab5": {"diagram": ["serve", "court"]}, "bab6": {"diagram": ["warmup", "shortdeep"]}, "bab7": {"diagram": ["warmup", "court"]}, "bab8": {"diagram": ["serve", "receive"]}, "bab10": {"diagram": ["warmup", "court"]}, "bab11": {"diagram": ["warmup", "court"]}, "bab12": {"diagram": ["warmup", "court"]}, "bab14": {"diagram": ["serve", "partnerserve"]}, "bab15": {"diagram": ["serve", "court"]}, "bab16": {"diagram": ["serve", "court"]}, "bab17": {"diagram": ["serve", "court"]}, "bab24": {"diagram": ["sideout", "court"]}, "bab26": {"diagram": ["sideout", "court"]}, "bab27": {"diagram": ["sideout", "court"]}, "bab28": {"diagram": ["sideout", "court"]}, "bab29": {"diagram": ["kotc", "court"]}, "bab30": {"diagram": ["kotc", "court"]}, "bab31": {"diagram": ["kotc", "court"]}, "bab33": {"diagram": ["kotc", "court"]}, "bab36": {"diagram": ["kotc", "court"]}, "bab37": {"diagram": ["kotc", "court"]}, "fv88": {"diagram": ["kotc", "king"]}, "fv89": {"diagram": ["kotc", "court"]}, "fv810": {"diagram": ["kotc", "court"]}, "fv813": {"diagram": ["servevs", "court"]}, "nt1": {"diagram": ["warmup", "court"]}, "nt2": {"diagram": ["kotc", "court"]}, "nt3": {"diagram": ["kotc", "court"]}, "nt4": {"diagram": ["warmup", "court"]}, "nt5": {"diagram": ["warmup", "court"]}, "nt6": {"diagram": ["warmup", "court"]}, "nt7": {"diagram": ["serve", "court"]}, "nt10": {"diagram": ["kotc", "court"]}, "nt17": {"diagram": ["serve", "court"]}, "nt18": {"diagram": ["serve", "targets"], "steps": [["Serve 2 to each zone: left, front, right, deep.", "Chase your ball and reset quickly.", "Progress: float then jump serve to each zone."], ["Mark four quadrants: short left, short right, deep left, deep right. Serve 2 balls to each.", "Chase your ball and reset quickly.", "Progress: float then jump serve to each zone."]]}, "nt19": {"diagram": ["serve", "court"]}, "nt25": {"diagram": ["servevs", "court"]}, "nt26": {"diagram": ["servevs", "court"]}, "nt27": {"diagram": ["servevs", "court"]}, "nt29": {"diagram": ["servevs", "court"]}, "nt31": {"diagram": ["kotc", "court"]}, "nt32": {"diagram": ["kotc", "court"]}};
-async function loadLibrary(){
+function migrateContent(){
   if(!store.get('bvt.content.v2')){
     for(const e of LIB){for(const [key,[before,after]] of Object.entries(CONTENT_PATCHES[e.id]||{})){
       // Upgrade untouched built-ins; leave personal wording, favourites and custom diagrams alone.
@@ -3011,15 +3136,18 @@ async function loadLibrary(){
     for(const e of SEED_LIB.filter(e=>Object.hasOwn(WARMUP_DE,e.id)))if(!exById(e.id))LIB.push(structuredClone(e));
     saveLib();store.set('bvt.content.warmups.v1',true);
   }
-  renderAll();
 }
 
-renderAll();
-loadLibrary();
+collectStaticText();
 initPreferences();
-document.getElementById('soundBtn').textContent=sound?'🔊':'🔈';
-document.getElementById('soundBtn').setAttribute('aria-pressed',sound);
-document.querySelector('[data-tab="plan"]').setAttribute('aria-current','page');
+migrateContent();
+translateUI();
+renderAll();
+paint();
+paintSound();
+restoreRun();
+// Offline copy for the beach. Not available when the file is opened directly from disk.
+if(navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
