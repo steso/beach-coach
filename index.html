@@ -133,6 +133,17 @@
   .dist{font-size:13.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--marigold);border-radius:9px;padding:9px 12px;margin:9px 0 2px}
   .dist b{color:var(--teal)}
   .dist .hint{display:block;color:var(--ink-soft);font-size:12px;margin-top:4px;line-height:1.4}
+  #roster .card{padding:11px 13px;margin:9px 0 2px}
+  .roster-head{display:flex;gap:8px;align-items:center}
+  .roster-head select{flex:1;min-width:0;height:44px;padding:0 8px;border:1px solid var(--line-strong);border-radius:9px;background:white;color:var(--ink);font-weight:600}
+  .roster-group{font-family:var(--disp);font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:12px;color:var(--teal);margin:10px 0 4px}
+  .names{display:flex;gap:5px;flex-wrap:wrap}
+  .names span{font-size:14px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:99px;padding:3px 11px}
+  .names.open span{background:none;color:var(--ink);border-style:dashed;border-color:var(--line-strong)}
+  .roster-out{font-size:13px;color:var(--ink-soft);margin:8px 0 0}
+  .roster-error{font-size:13.5px;color:#B3261E;margin:8px 0 0}
+  #roster .row{margin-top:10px;align-items:center}
+  #roster a.mini{text-decoration:none;display:inline-flex;align-items:center}
   .blk{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
   .blk:last-child{border-bottom:0}
   .blk .grab{color:var(--ink-soft);font-size:13px;display:flex;flex-direction:column;gap:2px}
@@ -191,7 +202,7 @@
   [role="button"]:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
   @media(max-width:400px){.clock{font-size:44px;min-width:112px}.ctrls{gap:4px}.tbtn{padding:10px 6px}.plan-name{width:60%;min-width:0}.blk{gap:6px;padding:10px 8px}}
   #printDetails{display:none}
-  @media print{#planBlocks{display:none}#printDetails{display:block}#printDetails section{break-inside:avoid}#printDetails h2{font-size:18px}body::before,header,.tabs,.timer,.acts,.row,.squad,.generator,.no-print,.toast,button,#v-library,#v-run{display:none!important}body{padding:0;background:white}#v-plan{display:block!important}.card{break-inside:avoid}.wrap{max-width:none}}
+  @media print{#planBlocks{display:none}#printDetails{display:block}#printDetails section{break-inside:avoid}#printDetails h2{font-size:18px}body::before,header,.tabs,.timer,.acts,.row,.squad,#roster,.generator,.no-print,.toast,button,#v-library,#v-run{display:none!important}body{padding:0;background:white}#v-plan{display:block!important}.card{break-inside:avoid}.wrap{max-width:none}}
 </style>
 </head>
 <body data-view="plan">
@@ -200,7 +211,7 @@
   <div class="wrap brand-row">
     <div class="brand-copy">
       <h1 id="hTitle">Beach Coach</h1>
-      <div class="sub-h"><span id="hSub">Training planner</span> · <a class="version" href="https://github.com/steso/beach-coach/commits/main/" target="_blank" rel="noopener" id="version">v1.3.0</a></div>
+      <div class="sub-h"><span id="hSub">Training planner</span> · <a class="version" href="https://github.com/steso/beach-coach/commits/main/" target="_blank" rel="noopener" id="version">v1.4.0</a></div>
     </div>
     <div class="settings">
       <select id="language" aria-label="Language"><option value="en">EN</option><option value="de">DE</option></select>
@@ -232,6 +243,7 @@
       <div class="fld"><label for="cfgCourts">Courts</label><input id="cfgCourts" type="number" inputmode="numeric" min="1" max="6" value="1"></div>
     </div>
     <div class="dist" id="distLine"></div>
+    <div id="roster"></div>
     <div class="row" style="margin:8px 0 2px">
       <select aria-label="Choose session" id="planSwitch" class="min" style="width:auto;flex:1;text-align:left;padding:8px 10px"></select>
       <button class="mini" id="newPlan">＋ New</button>
@@ -333,7 +345,7 @@ function toast(message){
 }
 
 /* Preferences, translations and structured session generation. */
-const APP_VERSION='1.3.0';
+const APP_VERSION='1.4.0';
 let language=store.get('bvt.language')==='de'?'de':'en';
 const DE={
  'Start gently with controlled contacts; increase movement gradually.':'Locker und mit kontrollierten Kontakten beginnen; Bewegung langsam steigern.',
@@ -386,6 +398,17 @@ const DE={
  'Restart with the selected session? The current timer progress will be reset.':'Mit dem gewählten Training neu starten? Der aktuelle Timer wird zurückgesetzt.',
  'Storage unavailable — export a backup before closing.':'Speicher nicht verfügbar – vor dem Schliessen ein Backup exportieren.',
  'Add exercises from the':'Über den Tab','tab. Reorder with ▲▼, set minutes per block.':'Übungen hinzufügen. Mit ▲▼ sortieren, Minuten pro Block anpassen.',
+ 'Link player list':'Spielerliste verknüpfen','Google Sheets link':'Google-Sheets-Link',
+ 'Read only: the app never changes the sheet. The link and the names stay on this device.':'Nur Lesezugriff: Die App ändert nie etwas in der Tabelle. Link und Namen bleiben auf diesem Gerät.',
+ 'Link':'Verknüpfen','Unlink':'Trennen','Change link':'Link ändern','Open sheet':'Tabelle öffnen','Refresh players':'Spieler aktualisieren','Date':'Datum',
+ 'Loading…':'Wird geladen…','Coming':'Dabei','Open':'Offen','Not coming':'Nicht dabei','Coach':'Coach','Nobody yet':'Noch niemand',
+ 'Use {n} players':'{n} Spieler übernehmen','Session set to {n} players':'Training für {n} Spieler','Updated {time}':'Stand {time}',
+ 'No upcoming date in this sheet. Tap Change link to add the new one.':'Kein kommender Termin in dieser Tabelle. Mit Link ändern die neue verknüpfen.',
+ 'Unlink the player list from this device? The sheet itself is not changed.':'Spielerliste von diesem Gerät trennen? Die Tabelle selbst bleibt unverändert.',
+ 'Paste a Google Sheets link.':'Einen Google-Sheets-Link einfügen.',
+ 'Sheet or tab not found. Check the link.':'Tabelle oder Tabellenblatt nicht gefunden. Link prüfen.',
+ 'Could not read the sheet. Check your connection, and that anyone with the link can view it.':'Tabelle nicht lesbar. Verbindung prüfen und ob alle mit dem Link sie ansehen können.',
+ 'No dates with player answers found in this sheet.':'In dieser Tabelle wurden keine Termine mit Antworten gefunden.',
  'Court':'Feld','players':'Spieler','pairs':'Paare','Add players to see the court split.':'Spieler hinzufügen, um die Feldaufteilung zu sehen.',
  '1 player left over — make one trio, or rotate that player in each round.':'1 Spieler übrig – ein Dreierteam bilden oder jede Runde wechseln.',
  'Use a court with at least 2 pairs for 2v2. With 2 pairs, play a fixed matchup; with 3+, rotate waiting teams.':'Für 2 gegen 2 braucht ein Feld mindestens 2 Paare. Bei 2 Paaren feste Paarung, ab 3 wartende Teams einwechseln.',
@@ -424,6 +447,7 @@ function initPreferences(){
  $('language').value=language;
  $('language').onchange=e=>{
   language=e.target.value==='de'?'de':'en';store.set('bvt.language',language);
+  rosterForm=false;rosterError='';
   translateUI();renderAll();renderRun();
  };
  $('generatePlan').onclick=generateSession;
@@ -3082,7 +3106,142 @@ function distText(players,courts){
   if(hints.length) s+=`<span class="hint">${hints.join('<br>')}</span>`;
   return s;
 }
-function renderRunSquad(){const p=runConfig||plan();document.getElementById('runSquad').innerHTML=`<div class="dist">${distText(p.players,p.courts)}</div>`;}
+function renderRunSquad(){const p=runConfig||plan();document.getElementById('runSquad').innerHTML=`<div class="dist">${distText(p.players,p.courts)}</div>${rosterLine()}`;}
+
+/* ============ player list from a Google Sheet ============ */
+/* Personal and read only. The link and the names live in this browser under their
+   own keys, so they are never part of the app, an exported backup or a session.
+   The sheet is only ever downloaded as CSV, without the visitor's Google sign-in,
+   so the app has no way to write to it. */
+let sheet=store.get('bvt.sheet'),roster=store.get('bvt.roster');
+let rosterPick=null,rosterForm=false,rosterBusy=false,rosterError='',rosterRequest=0;
+const ROSTER_MAX_AGE=5*60*1000;
+
+function parseSheetLink(text){
+  let url;try{url=new URL(String(text).trim());}catch{return null;}
+  const id=url.protocol==='https:'&&url.hostname==='docs.google.com'&&url.pathname.match(/^\/spreadsheets\/(?:u\/\d+\/)?d\/([\w-]{20,})(?:\/|$)/);
+  if(!id)return null;
+  const gid=(url.hash+'&'+url.search).match(/[#?&]gid=(\d+)/);
+  return {id:id[1],gid:gid?gid[1]:null};
+}
+const sheetURL=(s,page)=>`https://docs.google.com/spreadsheets/d/${s.id}/${page}`;
+function parseCSV(text){
+  const rows=[[]];let cell='',quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){if(c!=='"')cell+=c;else if(text[i+1]==='"'){cell+=c;i++;}else quoted=false;}
+    else if(c==='"')quoted=true;
+    else if(c===','||c==='\n'){rows.at(-1).push(cell.trim());cell='';if(c==='\n')rows.push([]);}
+    else if(c!=='\r')cell+=c;
+  }
+  rows.at(-1).push(cell.trim());
+  return rows;
+}
+const isoDate=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+function readDate(text=''){
+  let m=text.match(/(?:^|\D)(\d{4})-(\d{2})-(\d{2})(?!\d)/);
+  if(m)return isoDate(m[1],m[2],m[3]);
+  m=text.match(/(?:^|\D)(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})(?!\d)/); // Swiss order: day, month, year
+  return m&&+m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12?isoDate(m[3].length===2?'20'+m[3]:m[3],m[2],m[1]):null;
+}
+/* null for anything that is not an answer, such as totals and percentages */
+function readAnswer(text=''){
+  if(/^(yes|ja|y|j|x|✓|✔|true|wahr)(?![\p{L}\d])/iu.test(text))return 'yes';
+  if(/^(no|nein|n|false|falsch|ausgesetzt)(?![\p{L}\d])/iu.test(text))return 'no';
+  if(/^(offen|open|maybe|vielleicht|\?)(?![\p{L}\d])/iu.test(text))return 'open';
+  return null;
+}
+/* The date row is the one with the most dates. Below it, every row with at least
+   one answer is a person; a "Coach" or "Spieler" heading says which kind. */
+function parseRoster(csv){
+  const rows=parseCSV(csv);
+  let head=-1,columns=[];
+  rows.forEach((row,i)=>{
+    const found=row.map((cell,col)=>({col,date:readDate(cell)})).filter(c=>c.date);
+    if(found.length>columns.length){head=i;columns=found;}
+  });
+  const people=[];let coach=false;
+  for(const row of rows.slice(head+1)){
+    const name=row.slice(0,columns[0]?.col).find(Boolean);
+    if(!name)continue;
+    const answers=columns.map(c=>readAnswer(row[c.col]));
+    if(answers.some(Boolean))people.push({name,coach,answers:answers.map(a=>a||'open')});
+    else if(/^(coach|trainer)/i.test(name))coach=true;
+    else if(/^(spieler|player)/i.test(name))coach=false;
+  }
+  if(!people.length)throw Error('No dates with player answers found in this sheet.');
+  return {dates:columns.map(c=>c.date),people};
+}
+async function loadRoster(s){
+  let response,csv;
+  try{
+    response=await fetch(sheetURL(s,'export?format=csv')+(s.gid==null?'':'&gid='+s.gid),{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+    csv=await response.text();
+  }catch{throw Error('Could not read the sheet. Check your connection, and that anyone with the link can view it.');}
+  if(!response.ok||!/^text\/csv/.test(response.headers.get('content-type')))throw Error('Sheet or tab not found. Check the link.');
+  return {...parseRoster(csv),at:Date.now()};
+}
+/* A new link replaces the old one only once it could be read. */
+async function refreshRoster(next=sheet){
+  if(!next)return;
+  const request=++rosterRequest;
+  rosterBusy=true;rosterError='';paintRoster();
+  let error='';
+  try{
+    const loaded=await loadRoster(next);
+    if(request!==rosterRequest)return;
+    roster=loaded;store.set('bvt.roster',roster);
+    if(next!==sheet){sheet=next;store.set('bvt.sheet',sheet);rosterPick=null;rosterForm=false;}
+  }catch(e){error=e.message;}
+  if(request!==rosterRequest)return;
+  rosterBusy=false;rosterError=error;paintRoster();
+  if(document.body.dataset.view==='run')renderRunSquad();
+}
+function todayISO(){const d=new Date();return isoDate(d.getFullYear(),d.getMonth()+1,d.getDate());}
+/* The chosen date, or else the next one. Today counts as upcoming all day. */
+function rosterDay(){
+  if(!sheet||!roster)return null;
+  const today=todayISO();
+  const upcoming=roster.dates.map((date,col)=>({date,col})).filter(d=>d.date>=today).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  if(!upcoming.length)return null;
+  const day=upcoming.find(d=>d.date===rosterPick)||upcoming[0];
+  const names=(answer,coach=false)=>roster.people.filter(p=>p.coach===coach&&p.answers[day.col]===answer).map(p=>p.name);
+  return {...day,upcoming,yes:names('yes'),open:names('open'),no:names('no'),coaches:names('yes',true)};
+}
+const locale=()=>language==='de'?'de-CH':'en-GB';
+const dayLabel=date=>new Date(date+'T12:00').toLocaleDateString(locale(),{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+function rosterLine(){
+  const day=rosterDay();
+  return day?`<div class="dist"><b>${esc(dayLabel(day.date))}</b> · ${t('Coming')} (${day.yes.length}): ${esc(day.yes.join(', '))||t('Nobody yet')}</div>`:'';
+}
+function paintRoster(){
+  const error=rosterError?`<p class="roster-error" role="alert">${t(rosterError)}</p>`:'';
+  if(rosterForm){
+    // Built once, then only updated: a redraw would lose the text being typed.
+    if(!$('sheetLink'))$('roster').innerHTML=`<form class="card form" id="sheetForm">
+      <label for="sheetLink" style="margin-top:0">${t('Google Sheets link')}</label><input id="sheetLink" type="url" inputmode="url" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/…">
+      <div class="hint">${t('Read only: the app never changes the sheet. The link and the names stay on this device.')}</div>
+      <div id="sheetStatus"></div>
+      <div class="row"><button class="mini solid" type="submit">${t('Link')}</button><button class="mini" type="button" data-act="cancel">${t('Cancel')}</button></div></form>`;
+    $('sheetStatus').innerHTML=rosterBusy?`<p class="roster-out">${t('Loading…')}</p>`:error;
+    return;
+  }
+  if(!sheet){$('roster').innerHTML=`<div class="row"><button class="mini" data-act="edit">${t('Link player list')}</button></div>`;return;}
+  const day=rosterDay(),n=day?day.yes.length:0;
+  const group=(label,names,kind='')=>`<div class="roster-group">${label} (${names.length})</div>${names.length?`<div class="names ${kind}">${names.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:`<div class="muted">${t('Nobody yet')}</div>`}`;
+  $('roster').innerHTML=`<div class="card">
+    ${day?`<div class="roster-head"><select id="rosterDate" aria-label="${t('Date')}">${day.upcoming.map(d=>`<option value="${d.date}"${d.date===day.date?' selected':''}>${esc(dayLabel(d.date))}</option>`).join('')}</select>
+      <button class="mini" data-act="refresh" aria-label="${t('Refresh players')}" title="${t('Refresh players')}"${rosterBusy?' disabled':''}>↻</button></div>
+    ${group(t('Coming'),day.yes)}${day.open.length?group(t('Open'),day.open,'open'):''}
+    ${day.no.length?`<p class="roster-out">${t('Not coming')}: ${esc(day.no.join(', '))}</p>`:''}
+    ${day.coaches.length?`<p class="roster-out">${t('Coach')}: ${esc(day.coaches.join(', '))}</p>`:''}`
+    :roster?`<div class="muted">${t('No upcoming date in this sheet. Tap Change link to add the new one.')}</div>`:''}
+    ${rosterBusy?`<p class="roster-out">${t('Loading…')}</p>`:error}
+    ${roster?`<p class="roster-out">${t('Updated {time}',{time:new Date(roster.at).toLocaleString(locale(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})})}</p>`:''}
+    <div class="row">${n>=2?`<button class="mini solid" data-act="use"${plan().players===Math.min(n,40)?' disabled':''}>${t(plan().players===Math.min(n,40)?'Session set to {n} players':'Use {n} players',{n})}</button>`:''}
+      <a class="mini" href="${sheetURL(sheet,'htmlview')}${sheet.gid==null?'':'#gid='+sheet.gid}" target="_blank" rel="noopener noreferrer">${t('Open sheet')}</a>
+      <button class="mini" data-act="edit">${t('Change link')}</button><button class="mini warn" data-act="unlink">${t('Unlink')}</button></div></div>`;
+}
 
 /* ============ diagrams ============ */
 /* Figures are written as text and drawn to scale on a 16 × 8 m court.
@@ -3437,7 +3596,7 @@ function selectPlan(id){activePlan=id;planOpenIdx=null;}
 function renderPlanSwitch(){
   $('planSwitch').innerHTML=PLANS.map(p=>`<option value="${p.id}"${p.id===activePlan?' selected':''}>${esc(p.name)}</option>`).join('');
 }
-function renderSquad(){$('distLine').innerHTML=distText(plan().players,plan().courts);}
+function renderSquad(){$('distLine').innerHTML=distText(plan().players,plan().courts);paintRoster();}
 function planBlock(b,i,blocks){
   const e=displayExercise(exById(b.exId));if(!e)return '';
   const open=planOpenIdx===i;
@@ -3480,6 +3639,25 @@ for(const [id,key,min,max] of [['cfgPlayers','players',2,40],['cfgCourts','court
   $(id).oninput=e=>{plan()[key]=clamp(parseInt(e.target.value)||min,min,max);savePlans();renderSquad();};
   $(id).onchange=e=>{e.target.value=plan()[key];}; // show the value actually stored
 }
+onAction($('roster'),act=>{
+  if(act==='edit'){rosterRequest++;rosterBusy=false;rosterForm=true;rosterError='';paintRoster();$('sheetLink').focus();}
+  if(act==='cancel'){rosterRequest++;rosterBusy=rosterForm=false;rosterError='';paintRoster();}
+  if(act==='refresh')refreshRoster();
+  if(act==='use'){plan().players=clamp(rosterDay().yes.length,2,40);savePlans();renderPlan();}
+  if(act==='unlink'&&confirm(t('Unlink the player list from this device? The sheet itself is not changed.'))){
+    rosterRequest++;sheet=roster=rosterPick=null;rosterBusy=false;rosterError='';
+    store.set('bvt.sheet',null);store.set('bvt.roster',null);paintRoster();
+  }
+});
+$('roster').onchange=e=>{if(e.target.id==='rosterDate'){rosterPick=e.target.value;paintRoster();}};
+$('roster').onsubmit=e=>{
+  e.preventDefault();
+  const next=parseSheetLink($('sheetLink').value);
+  if(next)refreshRoster(next);else{rosterError='Paste a Google Sheets link.';paintRoster();}
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&sheet&&!rosterForm&&!rosterBusy&&Date.now()-(roster?.at||0)>ROSTER_MAX_AGE)refreshRoster();
+});
 function addPlan(p){PLANS.push(p);selectPlan(p.id);savePlans();renderPlan();}
 $('newPlan').onclick=()=>addPlan({id:uid(),name:t('New session'),players:8,courts:1,blocks:[]});
 $('dupPlan').onclick=()=>{const p=structuredClone(plan());p.id=uid();p.name=t('{name} copy',{name:p.name});addPlan(p);toast(t('Duplicated'));};
@@ -3671,6 +3849,7 @@ renderAll();
 paint();
 paintSound();
 restoreRun();
+refreshRoster();
 // Offline copy for the beach. Not available when the file is opened directly from disk.
 if(navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

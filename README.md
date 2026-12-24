@@ -5,6 +5,7 @@ A lightweight beach volleyball planner for a coach running one or more courts. N
 - **Library:** 120 exercises, text search, phase filters, favourites, and editable instructions. Eight new coaching adaptations include level, progression, and source links.
 - **Plan:** create, duplicate and reorder sessions; adjust durations and court distribution; print a session with its instructions. Includes 90/120-minute templates, two notes-based sessions, and a 90-minute setting/play session.
 - **Run:** a countdown with automatic block transitions, sound toggle, previous/next controls, and restart. Elapsed time catches up after backgrounding. Supported browsers request a screen wake lock while running. A started timer survives a reload or the phone closing the app (for up to 12 hours).
+- **Player list (optional):** link a Google Sheet with sign-ups to see who is coming on the next date. Read only, and personal to each browser; see [Player list](#player-list-from-a-google-sheet).
 - **Diagrams:** 94 figures drawn to scale on a 16 × 8 m court, matched to the drill they illustrate. Contacts are numbered in order, alternatives share a number, and each figure carries its own key in English or German. Drills played on one side are zoomed in. Only the stability circuit and the cool-down have no figure.
 
 ## Use locally or on GitHub Pages
@@ -20,6 +21,17 @@ The full exercise library is embedded in the HTML so a downloaded copy works wit
 Data is stored in this browser's `localStorage`; it does not sync between devices. Export JSON regularly and before clearing browser data. Import validates exercises, durations, IDs and session references before changing data. Existing exercise and session IDs merge; replacing a library that would orphan sessions is rejected. Exercises referenced by a session cannot be deleted until removed from that session.
 
 The first content upgrade updates built-in fields only when they still match the previous version. It preserves personal edits and favourites, adds the new drills and valid templates once, and does not restore deleted original drills. Existing session durations remain unchanged. If storage is unavailable, edits last for this page only and a backup reminder appears.
+
+## Player list from a Google Sheet
+
+In **Plan**, tap **Link player list** and paste the sheet's link. The app shows who is coming, undecided or absent on the next date, and the names also appear in **Run**. Pick a later date from the menu, or tap **Use … players** to set the session size. When a new season brings a new sheet, tap **Change link**.
+
+- **Personal:** the link and the names are kept in this browser only. They are not part of the app, of JSON exports or of printouts, and each device has to be linked once. Nobody else sees them. Do not commit a sheet link or real names to this repository.
+- **Read only:** the app downloads the sheet as CSV without a Google sign-in, so it cannot change anything. **Open sheet** opens Google's view-only page.
+- **Sharing:** the sheet must be viewable by anyone with the link. The app does not need edit access.
+- **Offline:** the last list stays visible with its time. It refreshes when the app opens, when you return to it after five minutes, and with ↻.
+
+Expected layout: one row with dates (`30.12.2026` or `2026-12-30`), and below it one row per person with the name before the first date and an answer under each date. `yes`/`ja` counts as coming, `no`/`nein`/`ausgesetzt` as absent, and `offen` or an empty cell as undecided. Rows below a `Coach` heading are listed separately until a `Spieler` or `Players` heading. Rows without answers, such as totals, are ignored.
 
 ## Develop and verify
 
@@ -78,3 +90,7 @@ For developers: views translate their own text with `t()`, and a test fails when
 ### Exercise review
 
 Every on-court drill now has a figure that matches its text. Setups that contradicted themselves were corrected (for example the handicap mini-sets, reaction pepper and serve targets), and distances are metric. Twelve drills were added in English and German: ten from personal training notes, an attack-coverage drill, and one adapted from [Smarter Volley](https://smartervolley.substack.com/p/beat-the-puller?s=w). Existing browsers receive the changes once; edited fields and deleted drills stay as they are.
+
+## Version 1.4.0
+
+- **Player list:** link a Google Sheet to see the names for the next training date. The link is a personal setting on each device and the sheet is only ever read.
