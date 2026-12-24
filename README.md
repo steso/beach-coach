@@ -4,7 +4,7 @@ A lightweight beach volleyball planner for a coach running one or more courts. N
 
 - **Library:** 120 exercises, text search, phase filters, favourites, and editable instructions. Eight new coaching adaptations include level, progression, and source links.
 - **Plan:** create, duplicate and reorder sessions; adjust durations and court distribution; print a session with its instructions. Includes 90/120-minute templates, two notes-based sessions, and a 90-minute setting/play session.
-- **Run:** a countdown with automatic block transitions, sound toggle, previous/next controls, and restart. Elapsed time catches up after backgrounding. Supported browsers request a screen wake lock while running.
+- **Run:** a countdown with automatic block transitions, sound toggle, previous/next controls, and restart. Elapsed time catches up after backgrounding. Supported browsers request a screen wake lock while running. A started timer survives a reload or the phone closing the app (for up to 12 hours).
 - **Diagrams:** 94 figures drawn to scale on a 16 × 8 m court, matched to the drill they illustrate. Contacts are numbered in order, alternatives share a number, and each figure carries its own key in English or German. Drills played on one side are zoomed in. Only the stability circuit and the cool-down have no figure.
 
 ## Use locally or on GitHub Pages
@@ -13,7 +13,7 @@ Open `index.html` directly, or run `python3 -m http.server 8765` and visit `http
 
 For GitHub Pages, choose **Settings → Pages → Deploy from a branch → main / (root)**. The app will be at `https://steso.github.io/beach-coach/` once Pages is enabled. A home-screen shortcut can be added from a phone browser.
 
-The full exercise library is embedded in the HTML so a downloaded copy works without network access. Hosted offline reload is **not** guaranteed: there is no service worker. Google Fonts are optional; system fonts work offline. Phones may suspend background audio, and wake lock support depends on the browser; keep the Run view visible when audible transitions matter.
+The full exercise library is embedded in the HTML so a downloaded copy works without network access. The hosted app also opens offline: after one online visit, `sw.js` keeps the last copy. Online, the network wins, so updates appear on the next load; after three seconds without an answer the saved copy opens instead. Google Fonts are optional; system fonts work offline. Phones may suspend background audio, and wake lock support depends on the browser; keep the Run view visible when audible transitions matter.
 
 ## Saved sessions and backups
 
@@ -30,7 +30,7 @@ python3 scripts/sync-library.py
 node --test tests/app.test.cjs
 ```
 
-The synchronizer refreshes the embedded exercises and extra plans. Content migrations are explicit in `CONTENT_PATCHES`; future content releases need a new versioned migration so existing users receive intentional changes. Tests use Node's built-in runner and a small DOM harness: no dependencies are needed. They check data consistency, imports, migrations, timer catch-up, pause/restart, snapshot isolation and court distribution. They are logic tests, not browser layout or device-audio tests.
+The synchronizer refreshes the embedded exercises and extra plans. Content migrations are explicit in `CONTENT_PATCHES`; future content releases need a new versioned migration so existing users receive intentional changes. Tests use Node's built-in runner and a small DOM harness: no dependencies are needed. They check data consistency, imports, migrations, timer catch-up, pause/restart, timer recovery, snapshot isolation, court distribution and German coverage of the interface. They are logic tests, not browser layout or device-audio tests.
 
 ### Figures
 
@@ -48,7 +48,7 @@ The existing Better at Beach/FIVB/notes exercise collections retain their IDs an
 
 ## Version 1.2.0
 
-- **Updates on iOS:** the header shows the installed version. The single refresh-arrow button opens a fresh document URL without clearing browser storage. If a timer is running, reloading requires confirmation because timer progress resets. An older Home Screen copy needs one initial refresh or re-add before these controls appear. Changes to the app must update `APP_VERSION`, the visible badge/title and `version.json` together.
+- **Updates on iOS:** the header shows the installed version. The single refresh-arrow button opens a fresh document URL without clearing browser storage. An older Home Screen copy needs one initial refresh or re-add before these controls appear. Changes to the app must update `APP_VERSION` and `version.json` together; the badge and title follow `APP_VERSION`.
 - **Language:** choose English or Deutsch in the header. The choice stays on this device. Controls, generator stages and coaching guidance are localized; exercise names and instructions remain as saved, including personal edits. German skill search includes Annahme/Baggern, Zuspiel/Pritschen, Angriff, Block, Umschalten, Abwehr and Aufschlag. Use the exercise editor for German exercise wording.
 - **Session generator:** choose a topic (reception, setting, attack, block, transition or defense), or let a mixed session choose a random focus. Choose 45/60/90/120 minutes. It creates a new editable plan with easy warm-up play, isolated technique, decisions, linked drills, a topic-based game, normal-rules play and a short cool-down. Drill pools are curated by stage, not free keyword matches. It requires at least four players and limits active courts to those supporting 2v2; extra pairs rotate. Missing required drills produce a message without changing existing plans. Generated stage guidance survives JSON export/import and appears in printouts and Run.
 
@@ -64,6 +64,17 @@ The generator is a single compact row: choose a topic and duration, then tap the
 
 Six new low-intensity warm-up games enter the library and generator: 3 m manchette lanes, full-court manchette, two one-handed touches plus a partner return, catch/move/set, self-bump plus a partner return, and passing with position changes. The modified contact rules are explicit training variations. These six games display in English or German; edited fields stay as saved. Existing browsers receive them once without overwriting personal edits or restoring them after deletion.
 
-## Exercise review
+## Version 1.3.0
+
+- **Offline:** the hosted app opens without a signal after one online visit.
+- **Timer:** progress survives a reload. An idle Run view follows the selected session. The screen is only redrawn when the clock changes.
+- **iPhone:** printing includes the session details, fields no longer zoom the page, and the header leaves room for the status bar.
+- **German:** all controls, messages and phase names are translated. Names you type are never translated.
+- **Library:** search matches several words in any order. The exercise editor opens as a dialog, so your place in the list is kept, and offers every diagram preset.
+- **Exercises:** 120 drills, each on-court drill with its own figure.
+
+For developers: views translate their own text with `t()`, and a test fails when a German entry is missing. Exercise details are rendered by one function, `exerciseBody`, in all three views.
+
+### Exercise review
 
 Every on-court drill now has a figure that matches its text. Setups that contradicted themselves were corrected (for example the handicap mini-sets, reaction pepper and serve targets), and distances are metric. Twelve drills were added in English and German: ten from personal training notes, an attack-coverage drill, and one adapted from [Smarter Volley](https://smartervolley.substack.com/p/beat-the-puller?s=w). Existing browsers receive the changes once; edited fields and deleted drills stay as they are.

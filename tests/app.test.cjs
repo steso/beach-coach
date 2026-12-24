@@ -5,10 +5,10 @@ const fs=require('node:fs');
 const source=fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0];
 function app(saved={}){
   const nodes=new Map();
-  function element(){return {value:'',textContent:'',innerHTML:'',style:{},dataset:{},classList:{add(){},remove(){},toggle(){}},setAttribute(){},removeAttribute(){},querySelectorAll(){return []},scrollIntoView(){},click(){},append(){},remove(){}};}
+  function element(){return {value:'',textContent:'',innerHTML:'',style:{},dataset:{},classList:{add(){},remove(){},toggle(){}},setAttribute(){},removeAttribute(){},querySelectorAll(){return []},scrollIntoView(){},click(){},append(){},remove(){},showModal(){this.open=true},close(){this.open=false;this.onclose?.()}};}
   const document={getElementById(id){if(!nodes.has(id))nodes.set(id,element());return nodes.get(id)},querySelectorAll(){return []},querySelector(){return element()},addEventListener(){},createElement:element,body:{dataset:{}},visibilityState:'visible'};
   const storage={...saved};
-  const context=vm.createContext({document,window:{scrollTo(){},print(){}},navigator:{},localStorage:{getItem(k){return storage[k]??null},setItem(k,v){storage[k]=v}},FileReader:class{readAsText(file){this.result=file.content;this.onload();}},structuredClone,console,URL,Blob,setTimeout(){},clearTimeout(){},setInterval(){return 1},clearInterval(){},confirm(){return true}});
+  const context=vm.createContext({document,window:{scrollTo(){},print(){},addEventListener(){}},navigator:{},localStorage:{getItem(k){return storage[k]??null},setItem(k,v){storage[k]=v}},FileReader:class{readAsText(file){this.result=file.content;this.onload();}},structuredClone,console,URL,Blob,setTimeout(){},clearTimeout(){},setInterval(){return 1},clearInterval(){},confirm(){return true}});
   vm.runInContext(source,context);
   return {run:code=>vm.runInContext(code,context),nodes,storage};
 }
@@ -178,4 +178,49 @@ test('warm-up upgrade adds new games once, preserves edits/deletions and localiz
 test('every library exercise can expand in English and German without a runtime error',()=>{
  const a=app();for(const lang of ['en','de'])a.run(`language='${lang}';for(const e of LIB){libOpenId=e.id;renderLib();}`);
  assert.match(a.nodes.get('libList').innerHTML,/Baggern und Position wechseln/);
+});
+
+test('an idle Run view follows the selected plan, a started one stays fixed',()=>{
+ const a=app();a.run("switchTab('run')");const first=a.run('runBlocks.length');
+ a.run("document.getElementById('planSwitch').onchange({target:{value:'p2'}});switchTab('run')");
+ assert.notEqual(a.run('runBlocks.length'),first);assert.equal(a.run('runConfig.name'),'Extended 120 (2h)');
+ a.run("play();document.getElementById('planSwitch').onchange({target:{value:'p1'}});switchTab('run')");
+ assert.equal(a.run('runConfig.name'),'Extended 120 (2h)');
+ a.run("pause();switchTab('plan');switchTab('run')");assert.equal(a.run('runConfig.name'),'Extended 120 (2h)');
+});
+test('a running or paused timer survives a reload; finished, reset and stale ones do not',()=>{
+ const a=app();a.run('buildRun();play();goTo(1);deadline=Date.now()+100000;saveRun()');
+ const b=app({...a.storage});assert.equal(b.run('running'),true);assert.equal(b.run('idx'),1);assert.ok(b.run('remaining')<=100&&b.run('remaining')>=98);
+ b.run('pause()');const c=app({...b.storage});
+ assert.equal(c.run('running'),false);assert.equal(c.run('started'),true);assert.equal(c.run('remaining'),b.run('remaining'));
+ const stale=JSON.parse(a.storage['bvt.run']);stale.savedAt-=13*3600*1000;
+ assert.equal(app({...a.storage,'bvt.run':JSON.stringify(stale)}).run('started'),false);
+ c.run("document.getElementById('resetBtn').onclick()");assert.equal(app({...c.storage}).run('started'),false);
+ a.run('goTo(runBlocks.length-1);finish()');assert.equal(app({...a.storage}).run('started'),false);
+});
+test('stepping back after the end offers Resume, not Restart',()=>{
+ const a=app();a.run('buildRun();play();goTo(runBlocks.length-1);finish()');assert.equal(a.nodes.get('playBtn').textContent,'Restart');
+ a.run("document.getElementById('prevBtn').onclick()");assert.equal(a.nodes.get('playBtn').textContent,'Resume');
+});
+test('editing keeps every diagram preset, extra fields and the favourite',()=>{
+ const a=app();a.run("exById('new1').fav=true");
+ for(const key of a.run('Object.keys(DIAGRAMS)')){
+  a.run(`exById('new1').diagram='${key}';openEditor('new1');document.getElementById('edSave').onclick()`);
+  assert.equal(a.run("exById('new1').diagram"),key);assert.ok(a.nodes.get('edDiagram').innerHTML.includes(`value="${key}"`));
+ }
+ assert.equal(a.run("exById('new1').fav"),true);assert.equal(a.run("exById('new1').level"),a.run("SEED_LIB.find(e=>e.id==='new1').level"));assert.equal(a.run('LIB.length'),a.run('SEED_LIB.length'));
+});
+test('search matches all words in any order',()=>{
+ const a=app();const count=q=>{a.run(`document.getElementById('libSearch').oninput({target:{value:${JSON.stringify(q)}}})`);return +a.nodes.get('libCount').textContent.split(' ')[0];};
+ const both=count('serve passing');assert.ok(both>0);assert.equal(both,count('PASSING  serve'));assert.ok(both<count('serve'));
+ assert.equal(count('zzz'),0);assert.match(a.nodes.get('libList').innerHTML,/No exercise matches/);
+});
+test('a dangling active session falls back to the first and can be deleted',()=>{
+ const a=app({'bvt.active':'"gone"'});const n=a.run('PLANS.length');
+ a.run("document.getElementById('delPlan').onclick()");assert.equal(a.run('PLANS.length'),n-1);
+});
+test('every text passed to t() has a German translation',()=>{
+ const a=app(),texts=[...source.matchAll(/\bt\('((?:[^'\\]|\\.)+)'/g)].map(m=>m[1].replaceAll('\\n','\n'));
+ assert.ok(texts.length>40);
+ assert.deepEqual(texts.filter(x=>!a.run(`Object.hasOwn(DE,${JSON.stringify(x)})`)),[]);
 });
