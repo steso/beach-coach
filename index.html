@@ -2841,7 +2841,7 @@ onAction($('libList'),(act,id)=>{
 const [edName,edPhase,edSkills,edMin,edSetup,edSteps,edCue,edDiagram]=['edName','edPhase','edSkills','edMin','edSetup','edSteps','edCue','edDiagram'].map($);
 function renderDiagramOptions(){
   // Built from DIAGRAMS so that every preset can be chosen and survives an edit.
-  edDiagram.innerHTML=`<option value="court">${t('No diagram')}</option>`+Object.entries(DIAGRAMS).map(([key,svg])=>`<option value="${key}">${svg.match(/<title>(.*?)<\/title>/)[1]}</option>`).join('');
+  edDiagram.innerHTML=`<option value="court">${t('No diagram')}</option>`+Object.keys(DIAGRAMS).map(key=>`<option value="${key}">${key.replaceAll('-',' ')}</option>`).join('');
 }
 function openEditor(id){
   const e=(id&&exById(id))||{name:'',phase:'Technical',skills:[],min:12,setup:'',steps:[],cue:'',diagram:'court'};
