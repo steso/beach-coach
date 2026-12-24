@@ -13,7 +13,7 @@ function app(saved={}){
   return {run:code=>vm.runInContext(code,context),nodes,storage};
 }
 test('canonical library, durations and references are valid',()=>{
-  const a=app(); assert.equal(a.run('LIB.length'),108);
+  const a=app(); assert.equal(a.run('LIB.length'),120);
   assert.equal(a.run('plan().blocks.reduce((n,b)=>n+b.min,0)'),90);
   assert.equal(a.run("PLANS.find(p=>p.id==='p2').blocks.reduce((n,b)=>n+b.min,0)"),120);
   assert.equal(a.run("PLANS.find(p=>p.id==='setting90').blocks.reduce((n,b)=>n+b.min,0)"),90);
@@ -21,7 +21,7 @@ test('canonical library, durations and references are valid',()=>{
   assert.equal(a.run('JSON.stringify(SEED_LIB)===JSON.stringify('+fs.readFileSync('library.json','utf8')+'.library)'),true);
 });
 test('valid full backup round-trips and malformed data is rejected',()=>{
- const a=app();assert.equal(a.run('validateBackup({library:LIB,plans:PLANS}).library.length'),108);
+ const a=app();assert.equal(a.run('validateBackup({library:LIB,plans:PLANS}).library.length'),120);
  for(const input of ['{}','{library:[{id:"bad\\\""}]}','{plans:[{id:"p",name:"x",blocks:[{exId:"a",min:-1}]}]}','{library:[],plans:[{id:"p",name:"x",blocks:[],players:100}]}'])assert.throws(()=>a.run(`validateBackup(${input})`));
  assert.throws(()=>a.run('validateBackup({library:[LIB[0],LIB[0]]})'));
 });
@@ -54,10 +54,45 @@ test('all selected diagrams exist and unknown diagrams stay hidden',()=>{
  for(const key of a.run('Object.keys(DIAGRAMS)'))assert.ok(a.run(`DIAGRAMS[${JSON.stringify(key)}]`).includes('<title>'));
 });
 test('saved empty library and plan arrays recover to valid defaults',()=>{
- const a=app({'bvt.lib':'[]','bvt.plans':'[]'});assert.equal(a.run('LIB.length'),108);assert.ok(a.run('PLANS.length')>0);
+ const a=app({'bvt.lib':'[]','bvt.plans':'[]'});assert.equal(a.run('LIB.length'),120);assert.ok(a.run('PLANS.length')>0);
 });
 test('court splitting never loses a pair',()=>{
  const a=app();for(let p=2;p<=40;p++)for(let c=1;c<=6;c++)assert.equal(a.run(`distribute(${p},${c}).per.reduce((n,v)=>n+v,0)`),Math.floor(p/2));
+});
+test('every figure is to scale: players apart, inside the picture, servers behind the end line',()=>{
+ const a=app();
+ const figures=JSON.parse(a.run("JSON.stringify(Object.keys(FIGURES).map(k=>({key:k,...parseFigure(FIGURES[k])})))"));
+ for(const f of figures){
+  const dots=Object.entries(f.players),gap=1.4*f.scale;
+  assert.ok(dots.length,f.key);
+  for(const [id,p] of dots){
+   assert.ok(p.x>=-1.4&&p.x<=9.4&&Math.abs(p.y)<=9.2,`${f.key}: ${id} is outside the picture`);
+   assert.ok(a.run(`!!ROLES[${JSON.stringify(/^\d/.test(id)?'1':id[0])}]`),`${f.key}: ${id} has no role name`);
+   for(const [other,q] of dots)if(other!==id)assert.ok(Math.hypot(p.x-q.x,p.y-q.y)>=gap,`${f.key}: ${id} overlaps ${other}`);
+  }
+  for(const i of f.items){
+   for(const v of Object.values(i))if(typeof v==='number')assert.ok(Number.isFinite(v),`${f.key}: bad number`);
+   if(i.a)assert.ok([i.a.x,i.a.y,i.b.x,i.b.y].every(Number.isFinite),`${f.key}: arrow ${i.from}>${i.to} points at nothing`);
+   if(i.type==='serve'){
+    if(f.key!=='partnerserve')assert.ok(Math.abs(i.a.y)>8,`${f.key}: serve starts inside the court`);
+    assert.ok(i.a.y*i.b.y<0,`${f.key}: serve does not cross the net`);
+   }
+  }
+ }
+});
+test('every drill on court has a figure; only the circuit and the cool-down go without',()=>{
+ const a=app();assert.equal(a.run("LIB.filter(e=>!diagramFor(e)).map(e=>e.id).join()"),'cd1,nt8');
+ assert.match(a.run("language='de';diagramFor(exById('tc1'))"),/Annahme/);
+});
+test('version 3 content reaches saved libraries once and keeps personal edits',()=>{
+ const a=app();
+ a.run("for(const e of LIB)Object.assign(e,structuredClone(CONTENT_BEFORE_V3[e.id]||{}));LIB=LIB.filter(e=>!ADDED_V3.includes(e.id));exById('nt21').cue='My cue';exById('nt30').name='My sets';saveLib()");
+ delete a.storage['bvt.content.v3'];
+ const b=app({...a.storage});
+ assert.equal(b.run('LIB.length'),120);assert.equal(b.run("exById('bab5').diagram"),'butterfly');
+ assert.equal(b.run("exById('nt21').cue"),'My cue');assert.equal(b.run("exById('nt30').name"),'My sets');
+ b.run("LIB=LIB.filter(e=>e.id!=='sk1');saveLib()");
+ assert.equal(app({...b.storage}).run("exById('sk1')"),undefined);
 });
 if(process.env.EXPORT_DIAGRAMS){const a=app();fs.writeFileSync('/tmp/beach-diagrams.json',a.run('JSON.stringify(DIAGRAMS)'));}
 

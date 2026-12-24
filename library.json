@@ -9,7 +9,7 @@
     "footwork"
    ],
    "min": 5,
-   "diagram": "court",
+   "diagram": "run-lengths",
    "setup": "All pairs spread across both courts. No teams yet.",
    "steps": [
     "Baseline to net and back, 4-5 mid-tempo runs.",
@@ -82,7 +82,7 @@
    "diagram": "setting",
    "setup": "Groups of 3 on one side: feeder deep, setter moving from reception base, target near the sideline and 1–2 m off the net.",
    "steps": [
-    "Feeder tosses a simulated pass toward the setter near the net.",
+    "Feeder tosses a simulated pass to a spot near the net.",
     "Setter moves under the ball and sets along the net toward the target, who catches.",
     "Rotate feeder → setter → target after 5 balls. Progress to a controlled attack over the net."
    ],
@@ -97,7 +97,7 @@
     "shot selection"
    ],
    "min": 18,
-   "diagram": "zones",
+   "diagram": "attack-corners",
    "setup": "Per court: 2 teams on, the rest rotate in after each finished attack.",
    "steps": [
     "You only score by landing an attack in a marked zone: deep corners + short.",
@@ -117,11 +117,11 @@
    ],
    "min": 15,
    "diagram": "corridors",
-   "setup": "Winner stays, loser out, next team serves in (mini King of the Court).",
+   "setup": "2v2, waiting pairs behind the end line. Mark a 1 m-wide strip inside each sideline.",
    "steps": [
     "Serving team scores +2 for an ace.",
     "Receiving team attacks into either marked 1 m-wide sideline strip: +1 inside the strip, −1 for an attack outside it. Play the rally out before rotating.",
-    "First to 8 wins the round, then swap who serves; winner holds court."
+    "First pair to 8 wins the round. The losing pair rotates out; the new pair serves the next round."
    ],
    "cue": "Risk management: when is the aggressive serve or line shot worth it?"
   },
@@ -134,7 +134,7 @@
     "transition"
    ],
    "min": 15,
-   "diagram": "court",
+   "diagram": "side-out",
    "setup": "2v2, one serving side. Extra teams queue to enter.",
    "steps": [
     "Serve, play it out. First-ball side-out win = a big point.",
@@ -259,7 +259,7 @@
     "movement"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "butterfly",
    "setup": "Passing Groups but with constant rotation - follow your ball. (Better at Beach #5)",
    "steps": [
     "P1 serves/throws to a passer, who passes to the target; target catches.",
@@ -294,7 +294,7 @@
     "ball control"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "over-net-pepper",
    "setup": "Three touches each side over the net; extra players rotate out after sending it over. With 7-8, split the court into two. (Better at Beach #7)",
    "steps": [
     "Progress the third contact: pass-pass-pass, then pass-set-tomahawk, -pokey, -hit, -jump hit.",
@@ -331,7 +331,7 @@
     "setting"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "two-ball-rhythm",
    "setup": "3 v 3, a full-time setter each side. Adjust one side if fewer. (Better at Beach #9)",
    "steps": [
     "Two balls start at once: P1 throws over to one side while P5 throws to the other.",
@@ -349,7 +349,7 @@
     "communication"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "two-balls-each",
    "setup": "Pairs; one holds a spare 'potato' ball. (Better at Beach #10)",
    "steps": [
     "P1 tosses the play ball; P2 throws the potato up, sets the play ball back, catches the potato. 10x, switch.",
@@ -367,7 +367,7 @@
     "emergency"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "pepper",
    "setup": "Across from a partner. (Better at Beach #11)",
    "steps": [
     "Six contacts before sending it over: pass-tomahawk-fist-fist-set-control spike (or pokey-pokey variant).",
@@ -384,7 +384,7 @@
     "ball control"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "partner",
    "setup": "Pairs; coach names a 3-touch sequence. (Better at Beach #12)",
    "steps": [
     "Alternate touches while holding the order, e.g. open hand-backhand-fist, or pokey-head-chicken wing.",
@@ -402,7 +402,7 @@
     "passing"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "agility-box",
    "setup": "4x4 m box of cones each side; feeder feeds 4 balls, one per cone. (Better at Beach #13)",
    "steps": [
     "Pass each ball to a target while moving the pattern with correct footwork, chest to the net.",
@@ -437,7 +437,7 @@
     "accuracy"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "six-zones",
    "setup": "Split each side into 6 zones (3 back, 3 front). (Better at Beach #15)",
    "steps": [
     "Serve the zones in order; only advance once you hit the current zone.",
@@ -455,7 +455,7 @@
     "accuracy"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "serve-runner",
    "setup": "Runner starts opposite the server and may move only at contact. (Better at Beach #16)",
    "steps": [
     "Server tries to land it in the court untouched; runner tries to get a hand on it.",
@@ -472,7 +472,7 @@
     "serve"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "deep-serve",
    "setup": "Chairs (or players) ~3 m from the baseline across the court. (Better at Beach #17)",
    "steps": [
     "Land the serve behind the chairs, in the court, without touching them.",
@@ -490,7 +490,7 @@
     "footwork"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "zigzag",
    "setup": "Players in a zig-zag down the beach, each with a ball except P1. (Better at Beach #18)",
    "steps": [
     "Wait on the power foot facing forward; the next player tosses a ball straight up in front.",
@@ -507,7 +507,7 @@
     "attack"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "hitting-lines",
    "setup": "Coach or partner feeds consistent balls to an attacker. (Better at Beach #19)",
    "steps": [
     "Attack with rhythm: work sharp cross, middle, and line.",
@@ -526,7 +526,7 @@
     "vision"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "see-depth",
    "setup": "Partners across the net. (Better at Beach #20)",
    "steps": [
     "P1 sets a high ball to self; as it goes up P2 moves to the net or deep.",
@@ -545,7 +545,7 @@
     "vision"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "see-block",
    "setup": "Partners across the net. (Better at Beach #21)",
    "steps": [
     "P1 sets high to self; as it rises P2 raises hands (block) or leaves them down.",
@@ -563,7 +563,7 @@
     "communication"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "called-shot",
    "setup": "Set up like Hitting Lines; setter calls the shot. (Better at Beach #22)",
    "steps": [
     "P1 jumps to attack hard every ball.",
@@ -581,7 +581,7 @@
     "defense"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "one-on-one",
    "setup": "Coach tosses a high ball mid-court to P1; P2 defends the other side. (Better at Beach #23)",
    "steps": [
     "P1 attacks so P2 can't touch it.",
@@ -599,7 +599,7 @@
     "shot selection"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "outside-box",
    "setup": "Cone a box 1-2 m off the net and lines; one setter, a line of attackers on the other side. (Better at Beach #24)",
    "steps": [
     "Coach feeds easy balls; pass-set-hit anywhere OUTSIDE the box.",
@@ -617,7 +617,7 @@
     "defense"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "stable-attack",
    "setup": "Attacker on a box 2 m off net / 2 m in from antenna; the cross-court cut is out. (Better at Beach #25)",
    "steps": [
     "Attacker tosses high to self and attacks for a point (not into the cut zone).",
@@ -635,7 +635,7 @@
     "defense"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "power-deep",
    "setup": "Split a half into short/deep; 3 defenders deep, no block; short half is out. (Better at Beach #26)",
    "steps": [
     "Attacking side gets free balls, pass-set and hit HARD into the deep court; rotate every point.",
@@ -653,7 +653,7 @@
     "defense"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "short-only",
    "setup": "Split a half into short/deep; 1 defender short; deep half is out. (Better at Beach #27)",
    "steps": [
     "Attacking side gets free balls, pass-set and hit into the SHORT court; rotate every point.",
@@ -671,7 +671,7 @@
     "conditioning"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "free-ball",
    "setup": "Offense opposite the coach; two defensive teams swap every 3 points to stay fresh. (Better at Beach #28)",
    "steps": [
     "Coach feeds fast free balls to the offense; next feed within 8 s of the last.",
@@ -689,7 +689,7 @@
     "transition"
    ],
    "min": 15,
-   "diagram": "court",
+   "diagram": "joust-first",
    "setup": "A team each side, others waiting to rotate in. (Better at Beach #29)",
    "steps": [
     "Coach throws a joust/near-net ball. Win it = 'U' and receive a free ball; win that = 'US'.",
@@ -707,7 +707,7 @@
     "game sense"
    ],
    "min": 15,
-   "diagram": "court",
+   "diagram": "free-ball",
    "setup": "Two teams on, others waiting. Coach feeds the team with fewer points. (Better at Beach #30)",
    "steps": [
     "First time you play the ball = 1 touch only; second time = exactly 2; third and after = 3.",
@@ -725,7 +725,7 @@
     "transition"
    ],
    "min": 15,
-   "diagram": "court",
+   "diagram": "on-two",
    "setup": "Coach feeds a free ball; teams try to attack on 2. (Better at Beach #31)",
    "steps": [
     "Goal is a second-ball attack (jump attack at the top level).",
@@ -744,7 +744,7 @@
     "defense"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "virus",
    "setup": "Split both sides in half; P1 mid-court with ball, P2 chases, P3 defends opposite half. (Better at Beach #32)",
    "steps": [
     "P1 throws a hard-but-playable deep ball; P2 chases and puts up a hittable set.",
@@ -762,7 +762,7 @@
     "game sense"
    ],
    "min": 15,
-   "diagram": "court",
+   "diagram": "side-out",
    "setup": "Two teams on, others waiting. (Better at Beach #33)",
    "steps": [
     "Start 12-12, game to 15 win-by-2.",
@@ -780,7 +780,7 @@
     "digging"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "cross-dig",
    "setup": "P1 and P2 at the antennas one side; P3 defends diagonally. (Better at Beach #34)",
    "steps": [
     "P1 hits cross to P3, who digs to mid-court then slides to the other diagonal.",
@@ -799,12 +799,12 @@
     "transition"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "six-ball",
    "setup": "Coach attacks from a box; two players in blocker-defender positions, reset each ball. (Better at Beach #35)",
    "steps": [
     "1: hard line into the block. 2: playable cut or high line. 3: the shot not hit on ball 2.",
     "4: ball at the defender, return on two. 5: short ball over the block, return on two.",
-    "6: blocker backs off and takes a ball to the face/body. Transition each for a kill."
+    "6: blocker drops off the net and digs a firm ball at chest height, hands ready. Convert every dig into an attack."
    ],
    "cue": "Block, pull, and convert - a full defensive sequence every round."
   },
@@ -816,7 +816,7 @@
     "side-out"
    ],
    "min": 18,
-   "diagram": "court",
+   "diagram": "dog-house",
    "setup": "Paradise-style side-out game to 21. One side is the 'Dog House' (can't score); other side scores. (Better at Beach #36)",
    "steps": [
     "Coach serves/free-balls the scoring side. Scoring side wins first ball = 1 point, rotate off.",
@@ -834,7 +834,7 @@
     "hustle"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "pit",
    "setup": "One team defends 'The Pit' for 3 minutes; others feed free balls opposite and rotate every point. (Better at Beach #37)",
    "steps": [
     "Only the Pit scores: any dig (2 touches, even a fingernail) = a point.",
@@ -853,11 +853,11 @@
     "footwork"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "retreat-dig",
    "setup": "Blocker starts at the net, then drops off to defend. (FIVB 6.6)",
    "steps": [
     "On the attacker's slap, the blocker retreats off the net (karaoke footwork, eyes on the net) and plays the driven ball.",
-    "Vary the attack: short, deep over the head, hard at the face/body, either side.",
+    "Vary the attack: short, deep over the head, firm at the body, either side.",
     "Partner sets up or catches the dig; practise dropping off both line and angle."
    ],
    "cue": "Face the net, be stopped and balanced at contact - then dig."
@@ -872,7 +872,7 @@
     "transition"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "block-then-set",
    "setup": "Blocker at net, defender behind; ball driven past the block. (FIVB 6.7)",
    "steps": [
     "Blocker jumps, then turns on the way down and hustles around the dug ball to set the partner.",
@@ -890,7 +890,7 @@
     "reading"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "stay-or-pull",
    "setup": "Blocker lines up on the attacker; a feeder sets tight or off the net. (FIVB 6.8)",
    "steps": [
     "Blocker reads the set and decides: stay and block, or pull off.",
@@ -908,7 +908,7 @@
     "net play"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "joust",
    "setup": "Ball placed on top of the net for two blockers to fight over. (FIVB 6.9)",
    "steps": [
     "Two players joust; lock the arm shoulder-to-wrist to bring bodyweight, not just the elbow.",
@@ -926,7 +926,7 @@
     "defense"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "over-the-block",
    "setup": "Blocker goes up with the attacker who plays a 'baby line' shot over the hands. (FIVB 6.10)",
    "steps": [
     "Blocker turns coming down and plays the ball up before it lands.",
@@ -944,12 +944,12 @@
     "anticipation"
    ],
    "min": 15,
-   "diagram": "court",
-   "setup": "Normal game, both defenders back, no block. Draw an 8 ft line. (FIVB 8.6)",
+   "diagram": "approach-line",
+   "setup": "Normal game, both defenders back, no block. Draw a line 2.5 m from the net on each side. (FIVB 8.6)",
    "steps": [
-    "Attacker must leave the ground behind the 8 ft line to attack.",
+    "Attacker must take off from behind the 2.5 m line.",
     "Defenders start low and read the attacker's shoulder, approach and the wind.",
-    "Harder: move the line to 6 ft, make it two-touch, or drop to the sand each time the ball crosses. Works as a King/Queen format with 6-8."
+    "Harder: move the line to 2 m, allow only two touches, or touch the sand each time the ball crosses. Works as a King/Queen format with 6-8."
    ],
    "cue": "Pure reading and court coverage - anticipate, don't react."
   },
@@ -964,7 +964,7 @@
     "conditioning"
    ],
    "min": 15,
-   "diagram": "court",
+   "diagram": "serve-dig-joust",
    "setup": "Serve and a normal rally, then two coach-fed balls. (FIVB 8.7)",
    "steps": [
     "After the rally the coach drives a ball at the receiving team's defender - play it out.",
@@ -1000,7 +1000,7 @@
     "side-out"
    ],
    "min": 15,
-   "diagram": "court",
+   "diagram": "side-out-bonus",
    "setup": "Three-ball wash starting with a serve. (FIVB 8.9)",
    "steps": [
     "Ball 1: serve and rally. Ball 2: winner receives a down ball. Ball 3: then a free ball.",
@@ -1018,7 +1018,7 @@
     "game sense"
    ],
    "min": 18,
-   "diagram": "court",
+   "diagram": "side-out",
    "setup": "Receiving team = batters, serving team = pitchers; extra teams wait. (FIVB 8.10)",
    "steps": [
     "Win a rally = one base; missed serve = a walk (one base); ace = strikeout + switch.",
@@ -1036,8 +1036,8 @@
     "all-round"
    ],
    "min": 10,
-   "diagram": "court",
-   "setup": "1v1 on a modified court (long-thin or short-fat). (FIVB 8.11)",
+   "diagram": "one-v-one-lane",
+   "setup": "1v1 on half the court lengthwise, or on a short, wide court. (FIVB 8.11)",
    "steps": [
     "Coach tosses in; play out the rally using exactly 2 or 3 touches each.",
     "Winner of the rally scores; play to a set score, then switch sides.",
@@ -1054,7 +1054,7 @@
     "conditioning"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "over-on-one",
    "setup": "Pick a target spot (e.g. deep corner). (FIVB 8.13)",
    "steps": [
     "Server serves, then moves to the target spot to defend.",
@@ -1072,7 +1072,7 @@
     "vision"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "standing-shots",
    "setup": "Normal game, no jumping allowed. (FIVB 8.14)",
    "steps": [
     "Play out points using only standing shots - take a look at the defence before every contact.",
@@ -1090,11 +1090,11 @@
     "footwork"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "bump-sprint",
    "setup": "Pairs/threes over a short space. (from your notes)",
    "steps": [
     "Keep the ball up with forearm passes only.",
-    "After every contact, sprint to touch the net post or baseline, then recover into the rally.",
+    "After every contact, sprint to touch the baseline, then recover into the rally.",
     "Progress: two touches (bump-set), then one-arm only."
    ],
    "cue": "Emergency control under fatigue - platform first, feet always moving."
@@ -1108,7 +1108,7 @@
     "defense"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "short-court",
    "setup": "Forearm-only game across the net in a tight space; each player/pair has 3-4 lives. (from your notes)",
    "steps": [
     "Rally with forearm passes only - no hands.",
@@ -1126,7 +1126,7 @@
     "game sense"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "four-a-side",
    "setup": "5v5 or 4v4 across a beach court, no jumping, two touches per side. (from your notes)",
    "steps": [
     "Start cooperative: two touches together, chase long rallies.",
@@ -1137,21 +1137,21 @@
   },
   {
    "id": "nt4",
-   "name": "Reaction pepper (pass = bump)",
+   "name": "Reaction pepper (opposite calls)",
    "phase": "Warm-up",
    "skills": [
     "ball control",
     "reaction"
    ],
    "min": 5,
-   "diagram": "court",
-   "setup": "Pairs, one ball. (from your notes)",
+   "diagram": "opposite-calls",
+   "setup": "Pairs, one ball, 4 m apart on one side. (from your notes)",
    "steps": [
-    "Call the opposite: 'pass' means bump, 'bump/manchette' means hand-set.",
-    "Hold the sequence and keep the ball alive.",
-    "Speed the calls up as they settle in."
+    "The player sending the ball calls \"bump\" or \"set\". The partner does the opposite: \"set\" means bump, \"bump\" means hand-set.",
+    "Keep the ball alive. A wrong contact costs one squat, then play on.",
+    "Call later and later as you settle in."
    ],
-   "cue": "Forces a read before every contact - no autopilot."
+   "cue": "Listen first, then choose the contact - no autopilot."
   },
   {
    "id": "nt5",
@@ -1161,12 +1161,12 @@
     "ball control"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "pepper",
    "setup": "Pairs, one ball, continuous. (from your notes)",
    "steps": [
-    "Cycle fast pepper (low, quick balls).",
-    "Then handcuffed (contact in front only), then one-arm only.",
-    "Keep it unbroken through all three."
+    "Round 1: fast pepper with low, quick balls.",
+    "Round 2: \"handcuffed\" - hands stay together, every contact in front of the body.",
+    "Round 3: one arm only. Two minutes per round; aim to keep one ball alive throughout."
    ],
    "cue": "Widen the control range - quick hands, quiet platform."
   },
@@ -1178,7 +1178,7 @@
     "ball control"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "short-bump",
    "setup": "Pairs in a 3 m space, in front of then behind the 3 m line. (from your notes)",
    "steps": [
     "Forearm-pass only in the tight space.",
@@ -1196,7 +1196,7 @@
     "footwork"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "fast-feet",
    "setup": "Feeder at the net, receiver on the baseline; fast 'sewing-machine' feet. (from your notes)",
    "steps": [
     "Shuffle in with quick small steps and pass the fed ball to target.",
@@ -1232,7 +1232,7 @@
     "footwork"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "grid-squares",
    "setup": "A 4-square grid in the sand; a feeder tosses. (from your notes)",
    "steps": [
     "Move to the next square on each ball, one-touch pass to target.",
@@ -1250,12 +1250,12 @@
     "ball control"
    ],
    "min": 8,
-   "diagram": "court",
-   "setup": "3 per side, King-Court rotation. (from your notes)",
+   "diagram": "three-each",
+   "setup": "3 per side, waiting team behind the end line, King-Court rotation. (from your notes)",
    "steps": [
-    "Exactly one touch per player, so the side must play all three.",
-    "Switch sides over the net after each ball.",
-    "Win to stay/advance, lose and rotate."
+    "Each player touches the ball exactly once, so all three play every ball.",
+    "The player who sends the ball over ducks under the net and joins the other side. Call it and keep clear of the posts.",
+    "Win the rally to stay, lose and rotate out."
    ],
    "cue": "Light, touch-everyone activation with a competitive edge."
   },
@@ -1269,8 +1269,8 @@
     "blocking"
    ],
    "min": 8,
-   "diagram": "court",
-   "setup": "2v2 over the net, both courts. (from your notes)",
+   "diagram": "cooperative",
+   "setup": "2v2 over the net, no serve. (from your notes)",
    "steps": [
     "Controlled three-touch rallies over the net.",
     "Rotate front/back each ball; add a block jump and a line shot.",
@@ -1286,7 +1286,7 @@
     "attack"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "line-diagonal",
    "setup": "Groups of 3-4, one setter; work line then cross. (from your notes)",
    "steps": [
     "Pass/toss to the setter and attack line.",
@@ -1306,7 +1306,7 @@
     "transition"
    ],
    "min": 14,
-   "diagram": "court",
+   "diagram": "block-defence",
    "setup": "Two teams work at once: one serves, the other blocks + defends; rotate the attacking side. (from your notes)",
    "steps": [
     "Serve, reception, set, then a controlled attack against a real block and defender.",
@@ -1324,14 +1324,14 @@
     "defense"
    ],
    "min": 10,
-   "diagram": "court",
-   "setup": "One player at the net, 2v2 or 3v3. (from your notes)",
+   "diagram": "block-pull",
+   "setup": "Pairs facing each other at both pins, one attacker and one blocker per pair. (from your notes and 2013 sketch)",
    "steps": [
-    "Every second ball the net player either blocks or pulls off to defend.",
-    "Partner covers the rest of the court.",
-    "Read the set early to decide block vs pull; work an easy serve to the left, then the right."
+    "Attacker tosses the ball and shows hit or shot. Every second ball the blocker pulls off the net instead of blocking.",
+    "Open toward the court on the first step and keep your eyes on the attacker while you run back.",
+    "Stop, balance and dig the ball up. Swap roles after 6 balls, then add an easy serve and set from the left and the right."
    ],
-   "cue": "Commit to block or pull early - no half-measures at the net."
+   "cue": "Open to the court, eyes on the opponent, stopped before contact."
   },
   {
    "id": "nt15",
@@ -1342,7 +1342,7 @@
     "transition"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "chase-set",
    "setup": "3-4 per court; a high ball is thrown deep to a back corner. (from your notes)",
    "steps": [
     "A player chases the off-net ball and delivers a hittable set.",
@@ -1359,7 +1359,7 @@
     "passing"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "square-follow",
    "setup": "Four players on the corners of a square (add a runner). (from your notes)",
    "steps": [
     "Pass to the next corner and follow your ball to that spot.",
@@ -1377,7 +1377,7 @@
     "serve"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "butterfly",
    "setup": "Server, receiver, target (setter) per court. (from your notes)",
    "steps": [
     "Serve, reception to the target, target catches.",
@@ -1413,12 +1413,12 @@
     "passing"
    ],
    "min": 12,
-   "diagram": "court",
-   "setup": "Two teams, one serving on each court; one fixed receiver. (from your notes)",
+   "diagram": "receive-to-shot",
+   "setup": "Server against a pair: one fixed receiver, one setter. The server's partner defends. (from your notes)",
    "steps": [
-    "20 serves, 10 at the same passer.",
-    "The passer plays 10 receptions that set up a line shot, then 10 that set up a cut.",
-    "Then swap serving/receiving roles."
+    "Serve 20 balls at the same receiver.",
+    "First 10: receive, set and finish with a line shot. Next 10: finish with a cut shot.",
+    "Count clean passes and shots that land. Then swap the serving and receiving pairs."
    ],
    "cue": "Pressure serving plus reception that sets up a specific shot."
   },
@@ -1431,7 +1431,7 @@
     "transition"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "self-toss",
    "setup": "Pairs across the net. (from your notes)",
    "steps": [
     "Self-toss and attack over the net, then play the rally out.",
@@ -1449,12 +1449,12 @@
     "footwork"
    ],
    "min": 8,
-   "diagram": "court",
-   "setup": "Feeder near the net. (from your notes)",
+   "diagram": "correction-step",
+   "setup": "Tosser at the net, attacker ready 4-5 m back. (from your notes and 2013 sketch)",
    "steps": [
-    "3 approach jumps to feel the last adjusting step (left/right/front/back).",
-    "Then approach and spike a fed ball.",
-    "Coach checks the footprints for a straight take-off."
+    "Toss a high ball in front, left, right or behind the attacker. The attacker adjusts, jumps and catches it above the head.",
+    "After 8 catches, attack the ball over the net instead.",
+    "Check the footprints: take off and land in the same place, with the ball in front of the hitting shoulder."
    ],
    "cue": "The last correction step puts you behind the ball."
   },
@@ -1467,7 +1467,7 @@
     "attack"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "back-set",
    "setup": "Threes: passer, setter, attacker at the pin. (from your notes)",
    "steps": [
     "Pass to the setter, who back-sets to the pin.",
@@ -1485,10 +1485,10 @@
     "shot control"
    ],
    "min": 8,
-   "diagram": "court",
-   "setup": "Pairs/threes, auto-fed salt & pepper. (from your notes)",
+   "diagram": "cut-line",
+   "setup": "Pairs across the net, or threes with a waiting player. (from your notes)",
    "steps": [
-    "Alternate controlled cut shots and line shots, continuously.",
+    "Attacker alternates a controlled line shot and a cut shot. The partner digs each one back high.",
     "Keep the ball in play throughout.",
     "Add a defender to read and place away from."
    ],
@@ -1503,11 +1503,11 @@
     "defense"
    ],
    "min": 10,
-   "diagram": "court",
-   "setup": "Coach with two balls at the net. (from your notes)",
+   "diagram": "two-in-a-row",
+   "setup": "Coach at the net with two balls, one player on the same side. (from your notes)",
    "steps": [
     "Player plays a standing attack, then immediately a 2nd ball.",
-    "Next round: dig the first ball, then a 2nd defensive ball.",
+    "Next round the coach crosses to the other side: dig the first ball, then a second one straight after.",
     "Rapid back-to-back reps, then rotate."
    ],
    "cue": "Reset fast - two live actions in a row."
@@ -1521,12 +1521,12 @@
     "defense"
    ],
    "min": 15,
-   "diagram": "court",
-   "setup": "2v2; one team serves; start 18:15, play to 21. (from your notes)",
+   "diagram": "side-out",
+   "setup": "2v2. Serving team starts with 18 points, side-out team with 15; play to 21. (from your notes)",
    "steps": [
-    "Serve vs side-out from a tight score.",
-    "Switch serve/defense roles every 2 balls; same player receives.",
-    "Variation: only second-ball attacks, or jump on every attack."
+    "The 15-point team receives and must side out to catch up. The same player receives throughout.",
+    "After each mini-set swap serve and side-out roles.",
+    "Variation: attack only on the second ball, or jump on every attack."
    ],
    "cue": "Close-score side-out pressure from the first ball."
   },
@@ -1539,8 +1539,8 @@
     "conditioning"
    ],
    "min": 12,
-   "diagram": "court",
-   "setup": "Teams rotate on one court; start 15:12 to 21. (from your notes)",
+   "diagram": "side-out",
+   "setup": "Teams rotate on one court. Side-out team starts with 15, defending team with 12; play to 21. (from your notes)",
    "steps": [
     "Fast feeds, minimal downtime.",
     "The side that wins the point rotates; a team may blow max 3 side-outs before a penalty.",
@@ -1557,7 +1557,7 @@
     "transition"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "free-ball",
    "setup": "Two teams head-to-head with coach free-balls and a shared counter. (from your notes)",
    "steps": [
     "Win a rally and the counter moves your way.",
@@ -1575,7 +1575,7 @@
     "defense"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "outnumbered",
    "setup": "4 attackers vs 2 defenders. (from your notes)",
    "steps": [
     "Attackers must play on 3 (full pass-set-attack).",
@@ -1593,7 +1593,7 @@
     "shot selection"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "receive-to-shot",
    "setup": "The same receiver takes 7 side-outs in a row. (from your notes)",
    "steps": [
     "Attack line first, then cut, then open/free choice, then play the rally out.",
@@ -1604,17 +1604,17 @@
   },
   {
    "id": "nt30",
-   "name": "Mini-sets to 7 with handicap",
+   "name": "Mini-sets with handicap",
    "phase": "Competitive",
    "skills": [
     "pressure",
     "game sense"
    ],
    "min": 12,
-   "diagram": "court",
-   "setup": "2v2, short sets to 7. (from your notes)",
+   "diagram": "side-out",
+   "setup": "2v2, short sets from 14:14 to 21. (from your notes)",
    "steps": [
-    "Give the weaker pairing a 1-2 point handicap (start 14:14, 16:14, etc.).",
+    "Give the weaker pair a 1-2 point head start, for example 16:14.",
     "Winner stays, loser rotates.",
     "Adjust the handicap so sets stay tight."
    ],
@@ -1629,7 +1629,7 @@
     "shot play"
    ],
    "min": 15,
-   "diagram": "court",
+   "diagram": "king",
    "setup": "2v2 King-Court, standing shots only. (from your notes)",
    "steps": [
     "Minimum two touches; a teammate touch is required between contacts 1 and 2.",
@@ -1647,7 +1647,7 @@
     "game sense"
    ],
    "min": 18,
-   "diagram": "court",
+   "diagram": "king",
    "setup": "Standard King-Court across the court. (from your notes)",
    "steps": [
     "Win a rally to move up as usual.",
@@ -1665,7 +1665,7 @@
     "defense"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "side-out",
    "setup": "2v2, one team feeds. (from your notes)",
    "steps": [
     "Win a side-out, then win a defensive rally = one big point.",
@@ -1683,7 +1683,7 @@
     "transition"
    ],
    "min": 10,
-   "diagram": "court",
+   "diagram": "extra-attacker",
    "setup": "A full team plus one extra 'attacker' who stays in. (from your notes)",
    "steps": [
     "Continuous rallies feeding the extra attacker 10 balls.",
@@ -1701,7 +1701,7 @@
     "out of system"
    ],
    "min": 10,
-   "diagram": "setting",
+   "diagram": "varied-passes",
    "setup": "3 per group: feeder deep, moving setter, target 1–2 m off the net.",
    "steps": [
     "Feed a comfortable pass, then vary it tight, deep or wide.",
@@ -1724,7 +1724,7 @@
     "communication"
    ],
    "min": 10,
-   "diagram": "receive",
+   "diagram": "receive-set-catch",
    "setup": "3 per group: server behind one end line, receiver and setting target opposite.",
    "steps": [
     "Serve or toss over the net. Receiver calls early and passes to partner.",
@@ -1815,7 +1815,7 @@
     "pressure"
    ],
    "min": 14,
-   "diagram": "court",
+   "diagram": "side-out-bonus",
    "setup": "2v2 per court; waiting team feeds the second ball and collects.",
    "steps": [
     "Play a serve rally. Receiving team must win it to unlock a confirmation ball.",
@@ -1861,7 +1861,7 @@
     "game sense"
    ],
    "min": 12,
-   "diagram": "court",
+   "diagram": "side-out",
    "setup": "2v2 per court; waiting pairs enter at the end of each mini-set.",
    "steps": [
     "Start at 18–18; normal rally scoring to 21, win by two.",
@@ -1883,7 +1883,7 @@
     "ball control"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "lanes",
    "setup": "Two 4 m-wide lanes on one court, each extending 3 m back from the net. Play 2v2 in each lane; mark short boundaries with flat markers.",
    "steps": [
     "Start with a gentle toss over the net. Use forearm passes only, with up to three team contacts.",
@@ -1903,7 +1903,7 @@
     "ball control"
    ],
    "min": 8,
-   "diagram": "court",
+   "diagram": "full-court-bump",
    "setup": "2v2 on the full court. With eight players, rotate the two waiting pairs in after every two rallies; keep the waiting area clear of play.",
    "steps": [
     "Begin with a toss rather than a serve. All contacts are forearm passes, up to three per team.",
@@ -1922,7 +1922,7 @@
     "coordination"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "self-touches",
    "setup": "2v2 in short half-width lanes. Start 3 m back from the net; each lane uses its own ball.",
    "steps": [
     "Toss the ball over. The receiving player plays one soft contact with the left hand, then one with the right hand.",
@@ -1942,7 +1942,7 @@
     "communication"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "catch-and-move",
    "setup": "2v2 in two half-width lanes, 3–4 m deep on each side. One ball per lane.",
    "steps": [
     "Catch the incoming ball, stop, then toss it high to the partner. Move into support after the toss.",
@@ -1962,7 +1962,7 @@
     "communication"
    ],
    "min": 6,
-   "diagram": "court",
+   "diagram": "self-touches",
    "setup": "2v2 in short half-width lanes. With eight players all four pairs play at once.",
    "steps": [
     "The receiver forearm-passes the first contact up to themselves, then forearm-passes the second contact to the partner.",
@@ -1982,7 +1982,7 @@
     "communication"
    ],
    "min": 7,
-   "diagram": "court",
+   "diagram": "switch-places",
    "setup": "2v2 in half-width lanes, initially 3 m deep. Give each pair a clear left and right base position.",
    "steps": [
     "Play cooperatively with forearm passes and up to three team contacts. No jumping or hard balls.",
@@ -1991,6 +1991,244 @@
    ],
    "cue": "Find a balanced base before the next ball; this is activation, not a sprint test.",
    "level": "All levels"
+  },
+  {
+   "id": "sk1",
+   "name": "Run in, stand, set",
+   "phase": "Technical",
+   "skills": [
+    "setting",
+    "footwork"
+   ],
+   "min": 8,
+   "diagram": "run-in-set",
+   "setup": "Setter starts deep, tosser at the net, attacker on the same side as the tosser. (from your 2013 sketch)",
+   "steps": [
+    "Tosser throws a ball 2 m off the net. The setter runs in, stops and faces the target.",
+    "Set high to the attacker, who catches it at full reach. Hold the finish until the ball is caught.",
+    "After 6 balls rotate setter, tosser, attacker. Then let the attacker hit and vary the toss."
+   ],
+   "cue": "Arrive, stand, then set - a stable base beats a fast one.",
+   "level": "All levels"
+  },
+  {
+   "id": "sk2",
+   "name": "Line and diagonal loop",
+   "phase": "Technical",
+   "skills": [
+    "attack",
+    "defense",
+    "ball control"
+   ],
+   "min": 10,
+   "diagram": "line-dia-loop",
+   "setup": "2v2, everyone about 5-6 m off the net. One ball. (from your 2013 sketch)",
+   "steps": [
+    "One pair always plays diagonal, the other pair always plays line. The ball travels in a figure of eight.",
+    "Start with standing, controlled hits. Dig to yourself, then send the next ball on.",
+    "Aim for 12 crossings, swap the directions, then play it as a game to 7."
+   ],
+   "cue": "Turn hips and shoulders to the target before contact.",
+   "level": "Intermediate"
+  },
+  {
+   "id": "sk3",
+   "name": "Hit and poke, two feeders",
+   "phase": "Technical",
+   "skills": [
+    "defense",
+    "footwork"
+   ],
+   "min": 8,
+   "diagram": "hit-and-poke",
+   "setup": "Two feeders at the net with a ball each, one defender deep on the other side. (from your 2013 sketch)",
+   "steps": [
+    "Feeder 1 hits a controlled ball at the defender, who digs it high.",
+    "Feeder 2 pokes short straight after. The defender runs it down and plays it up.",
+    "5 pairs of balls, then rotate. Harder: the feeders do not say who goes first."
+   ],
+   "cue": "Dig, get up, go - your outside foot stays in front.",
+   "level": "Intermediate"
+  },
+  {
+   "id": "sk4",
+   "name": "Block-defence plus/minus",
+   "phase": "Competitive",
+   "skills": [
+    "blocking",
+    "defense",
+    "pressure"
+   ],
+   "min": 15,
+   "diagram": "block-defence",
+   "setup": "2v2 with a waiting pair. One pair serves and block-defends for the whole round. (from your 2013 sketch)",
+   "steps": [
+    "Win the rally from a dig: +1. Win it with a block: +2.",
+    "Serve into the net or out: -2. A side-out for the other pair counts 0.",
+    "Play 10 serves, note the score and rotate. Highest total wins."
+   ],
+   "cue": "Agree on block or pull before every serve.",
+   "level": "Intermediate"
+  },
+  {
+   "id": "sk5",
+   "name": "1v1 short court, two touches",
+   "phase": "Warm-up",
+   "skills": [
+    "ball control",
+    "movement"
+   ],
+   "min": 8,
+   "diagram": "one-v-one-short",
+   "setup": "1v1 on a court 3 m deep on each side. The next player waits behind. (from your notes)",
+   "steps": [
+    "Each player uses at least two touches: control it to yourself, then play it over.",
+    "No pokes and no jumping. Rally to 5 points or rotate after each error.",
+    "With more space, play two games side by side on 4 m lanes."
+   ],
+   "cue": "First touch high and in front, so the second one is a choice.",
+   "level": "All levels"
+  },
+  {
+   "id": "sk6",
+   "name": "Lineshot King Court",
+   "phase": "Competitive",
+   "skills": [
+    "attack",
+    "shot selection",
+    "game sense"
+   ],
+   "min": 12,
+   "diagram": "king-line",
+   "setup": "King of the Court with 3 or more pairs. Mark 1.5 m-wide deep zones along both sidelines. (from your notes)",
+   "steps": [
+    "A line shot into a marked zone scores 2. Every other won rally on the king side scores 1.",
+    "Challengers serve. Win the rally to move to the king side; losers go to the back of the queue.",
+    "Defenders may leave early: the attacker has to look before the shot."
+   ],
+   "cue": "Same approach as a hard hit; the shot shows only at contact.",
+   "level": "Intermediate"
+  },
+  {
+   "id": "sk7",
+   "name": "Cut King Court",
+   "phase": "Competitive",
+   "skills": [
+    "attack",
+    "shot selection",
+    "game sense"
+   ],
+   "min": 12,
+   "diagram": "king-cut",
+   "setup": "King of the Court with 3 or more pairs. Mark the short corners, about 2.5 m deep. (from your notes)",
+   "steps": [
+    "A cut shot into a short corner scores 2. Every other won rally on the king side scores 1.",
+    "Challengers serve. Win the rally to move to the king side; losers go to the back of the queue.",
+    "Swap this round with the line version, so defenders cannot settle."
+   ],
+   "cue": "Body faces the net, late wrist; the ball falls just behind it.",
+   "level": "Intermediate"
+  },
+  {
+   "id": "sk8",
+   "name": "Side-out stress",
+   "phase": "Competitive",
+   "skills": [
+    "side-out",
+    "pressure",
+    "conditioning"
+   ],
+   "min": 12,
+   "diagram": "side-out-bonus",
+   "setup": "2v2, coach with spare balls beside the court. (from your notes)",
+   "steps": [
+    "The side-out pair receives. After a won rally they get a free ball at once; after an error they receive the next serve.",
+    "Win the serve rally and the free ball in a row for one big point.",
+    "5 minutes per pair, then swap. The most big points wins."
+   ],
+   "cue": "One breath, one call, next ball.",
+   "level": "Intermediate"
+  },
+  {
+   "id": "sk9",
+   "name": "Touch sand, then receive",
+   "phase": "Technical",
+   "skills": [
+    "passing",
+    "footwork",
+    "serve receive"
+   ],
+   "min": 8,
+   "diagram": "touch-sand",
+   "setup": "Server opposite, receiver in base, target 1-2 m off the net. (from your notes)",
+   "steps": [
+    "The receiver touches a marked spot in the back corner, then recovers toward base.",
+    "The server serves as soon as the receiver starts back. Stop before contact and pass to the target.",
+    "6 serves, then rotate. Change the corner each round."
+   ],
+   "cue": "Stopped feet, arms straight, hands together early.",
+   "level": "Intermediate"
+  },
+  {
+   "id": "sk10",
+   "name": "Pyramid in threes",
+   "phase": "Warm-up",
+   "skills": [
+    "ball control",
+    "communication"
+   ],
+   "min": 8,
+   "diagram": "triangle",
+   "setup": "Threes in a triangle, one ball per group. (from your notes)",
+   "steps": [
+    "Keep the ball alive for 2 contacts, catch, then 4, 6, 8 and 10.",
+    "Go back down: 8, 6, 4, 2. An error repeats the current step.",
+    "First group down again wins. Next round use forearm only, then hands only."
+   ],
+   "cue": "Name the next player before you play the ball.",
+   "level": "All levels"
+  },
+  {
+   "id": "cov1",
+   "name": "Cover your attacker",
+   "phase": "Technical",
+   "skills": [
+    "attack",
+    "coverage",
+    "communication"
+   ],
+   "min": 10,
+   "diagram": "cover",
+   "setup": "Setter and attacker against a blocker with raised hands or a held board. Extra players feed.",
+   "steps": [
+    "Set to the attacker, who hits softly into the block on purpose.",
+    "The setter follows the set, stops low about 3 m from the net and plays the rebound up.",
+    "Turn the rebound into a second attack. 5 balls, then rotate. Later the blocker decides whether to touch."
+   ],
+   "cue": "Set, step in, get low - be still when the hit happens.",
+   "level": "Intermediate"
+  },
+  {
+   "id": "pull1",
+   "name": "Beat the puller",
+   "phase": "Competitive",
+   "skills": [
+    "attack",
+    "vision",
+    "blocking"
+   ],
+   "min": 12,
+   "diagram": "beat-puller",
+   "setup": "2v2 with a line down the middle of the defending half. The blocker starts at the net, the defender covers the diagonal.",
+   "steps": [
+    "Free ball to the attacking pair. The blocker pulls off into the line half.",
+    "The first attack must score in that line half; after that, the rally is open.",
+    "Tight set: the blocker may stay and block. Play to 7, then swap sides."
+   ],
+   "cue": "Look at the blocker after your last step, then decide.",
+   "level": "Advanced",
+   "source": "https://smartervolley.substack.com/p/beat-the-puller?s=w",
+   "sourceLabel": "Adapted from Smarter Volley: Beat The Puller"
   }
  ],
  "plans": [
